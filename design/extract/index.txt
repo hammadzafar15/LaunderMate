@@ -1,0 +1,49 @@
+hi-fi-1-home	390x844	Hi-fi 1 · Home
+hi-fi-2-add-clothes	390x844	Hi-fi 2 · Add clothes
+hi-fi-3-review-order	390x844	Hi-fi 3 · Review order
+hi-fi-4-pickup-details-full-scroll	390x1060	Hi-fi 4 · Pickup details (full scroll)
+hi-fi-5-pickup-scheduled	390x844	Hi-fi 5 · Pickup scheduled
+hi-fi-4-pickup-details-returning-customer-full-scroll	390x900	Hi-fi 4 · Pickup details · returning customer (full scroll)
+hi-fi-4-pickup-details-error-state-full-scroll	390x1010	Hi-fi 4 · Pickup details · error state (full scroll)
+hi-fi-location-picker-map	390x844	Hi-fi · Location picker (map)
+hi-fi-location-access-off	390x844	Hi-fi · Location access off
+hi-fi-outside-service-area	390x844	Hi-fi · Outside service area
+hi-fi-orders-tab	390x844	Hi-fi · Orders tab
+hi-fi-order-details-full-scroll	390x1130	Hi-fi · Order details (full scroll)
+hi-fi-change-pickup-full-scroll	390x950	Hi-fi · Change pickup (full scroll)
+hi-fi-orders-empty-state	390x844	Hi-fi · Orders · empty state
+hi-fi-contact-tab	390x844	Hi-fi · Contact tab
+hi-fi-cancel-order-sheet	390x844	Hi-fi · Cancel order (sheet)
+hi-fi-order-details-cancelled-full-scroll	390x1040	Hi-fi · Order details · cancelled (full scroll)
+hi-fi-profile-tab-full-scroll	390x930	Hi-fi · Profile tab (full scroll)
+hi-fi-edit-profile	390x844	Hi-fi · Edit profile
+hi-fi-add-edit-address	390x844	Hi-fi · Add / edit address
+hi-fi-prices-terms-full-scroll	390x1860	Hi-fi · Prices & terms (full scroll)
+hi-fi-privacy-policy-full-scroll	390x1420	Hi-fi · Privacy policy (full scroll)
+hi-fi-log-out-sheet	390x844	Hi-fi · Log out (sheet)
+hi-fi-delete-account-sheet	390x844	Hi-fi · Delete account (sheet)
+hi-fi-change-email	390x844	Hi-fi · Change email
+hi-fi-placing-order-loading	390x844	Hi-fi · Placing order (loading)
+hi-fi-couldn-t-place-order	390x844	Hi-fi · Couldn't place order
+hi-fi-5-pickup-scheduled-guest-save-details-full-scroll	390x1090	Hi-fi 5 · Pickup scheduled · guest, save details (full scroll)
+hi-fi-save-details-enter-code-sheet	390x844	Hi-fi · Save details · enter code (sheet)
+hi-fi-pickup-scheduled-details-saved	390x860	Hi-fi · Pickup scheduled · details saved
+hi-fi-log-in-or-sign-up-email	390x844	Hi-fi · Log in or sign up · email
+hi-fi-log-in-enter-code	390x844	Hi-fi · Log in · enter code
+hi-fi-enter-code-wrong-code	390x844	Hi-fi · Enter code · wrong code
+hi-fi-enter-code-expired	390x844	Hi-fi · Enter code · expired
+hi-fi-complete-your-profile-first-log-in	390x844	Hi-fi · Complete your profile (first log-in)
+hi-fi-profile-tab-logged-out	390x844	Hi-fi · Profile tab · logged out
+hi-fi-orders-tab-logged-out	390x844	Hi-fi · Orders tab · logged out
+hi-fi-something-went-wrong	390x844	Hi-fi · Something went wrong
+hi-fi-page-not-found-404	390x844	Hi-fi · Page not found (404)
+hi-fi-you-re-offline	390x844	Hi-fi · You're offline
+desktop-1440-app-as-a-centred-column	1440x900	Desktop · 1440 · app as a centred column
+email-log-in-code-600	600x700	Email · log-in code (600)
+email-order-confirmation-600	600x1340	Email · order confirmation (600)
+showcase	1600x1000	Showcase
+ds-01-brand	1440x1000	DS 01 · Brand
+ds-02-colour	1440x1050	DS 02 · Colour
+ds-03-typography	1440x1210	DS 03 · Typography
+ds-04-iconography	1440x1160	DS 04 · Iconography
+ds-05-components	1600x1440	DS 05 · Components

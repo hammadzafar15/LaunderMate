@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* LaunderMate "Fresh press" design tokens (DS 02 Colour, DS 03 Typography) */
+:root {
+  --sky: #c7e6fd;
+  --lemon: #f1f1a1;
+  --mint: #cbebd0;
+  --lilac: #e1d6f9;
+  --ink: #141414;
+  --graphite: #55534e;
+  --pebble: #6b6862;
+  --line: #e2dfd8;
+  --soap: #f5f3ef;
+  --cotton: #ffffff;
+  --peach: #fdd9c2;
+  --danger: #b42318;
+  --danger-bg: #fbe4e0;
+  --font-sans: var(--font-urbanist), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+}
+
+@theme inline {
+  --color-sky: var(--sky);
+  --color-lemon: var(--lemon);
+  --color-mint: var(--mint);
+  --color-lilac: var(--lilac);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-pebble: var(--pebble);
+  --color-line: var(--line);
+  --color-soap: var(--soap);
+  --color-peach: var(--peach);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--soap);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a9a6a0;
+  font-weight: 600;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.lm-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.lm-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.lm-field:focus-within {
+  border: 2px solid var(--ink) !important;
+}
+
+.lm-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+@keyframes lmFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes lmRing {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+@keyframes lmDrop {
+  0% {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes lmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes lmSheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes lmFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lmPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes lmToastIn {
+  from {
+    transform: translate(-50%, 16px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- App shell: full screen on phones, phone frame + brand panel on desktop ---------- */
+.lm-shell {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: var(--soap);
+  overflow: hidden;
+}
+.lm-desk-side {
+  display: none;
+}
+.lm-stage {
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+}
+.lm-stage-deco {
+  display: none;
+}
+.lm-phone {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--soap);
+}
+@media (min-width: 560px) and (max-width: 1023px) {
+  .lm-shell {
+    background: #ebe8e2;
+  }
+  .lm-phone {
+    box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.06);
+  }
+}
+@media (min-width: 1024px) {
+  .lm-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(640px, 46vw);
+  }
+  .lm-desk-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 48px 72px 44px;
+    overflow: hidden;
+  }
+  .lm-stage {
+    max-width: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sky);
+    overflow: hidden;
+  }
+  .lm-stage-deco {
+    display: block;
+  }
+  .lm-phone {
+    width: 420px;
+    height: min(820px, calc(100dvh - 64px));
+    border-radius: 36px;
+    box-shadow: 0 40px 80px -40px rgba(20, 20, 20, 0.55), 0 0 0 1px rgba(20, 20, 20, 0.06);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .lm-desk-side {
+    padding: 40px 44px;
+  }
+  .lm-desk-title {
+    font-size: 56px !important;
+  }
+  .lm-desk-title em {
+    font-size: 68px !important;
+  }
+}
+
+@keyframes lmBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

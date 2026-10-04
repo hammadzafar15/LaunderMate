@@ -1,0 +1,147 @@
+=== hi-fi-1-home  (Hi-fi 1 · Home, 390x844)
+| LaunderMate · Home | launder | mate | What&nbsp; | Services | &nbsp;do you need? | Pick one or more. You'll add clothes next. | {{s.name}} | from | {{s.price}} | Selected | {{countLabel}} | Choose clothes | Nothing selected | Pick a service | Choose clothes | Home |
+
+=== hi-fi-2-add-clothes  (Hi-fi 2 · Add clothes, 390x844)
+| LaunderMate · Add clothes | Add clothes | Step 2 of 4 | {{t.name}} | {{t.count}} | {{c.name}} | {{svcName}} · price per piece | {{r.name}} | {{r.note}} | {{r.price}} | Add | {{r.n}} | Can't find an item? Add it as a note on the next screen. | {{pcsLabel}} | {{total}} | Review | Add at least one item to continue |
+
+=== hi-fi-3-review-order  (Hi-fi 3 · Review order, 390x844)
+| LaunderMate · Review order | Review order | Step 3 of 4 | Your items | · 6 pcs | Edit | Wash &amp; Iron | Shirt | × 3 | Rs. 240 | Shalwar Kameez | × 2 | Rs. 300 | Dry Clean | Suit | × 1 | Rs. 700 | Instructions | (optional) | Clothes (6 pcs) | Rs. 1,240 | Pickup &amp; delivery | Free | Estimated total | Rs. 1,240 | We confirm the final amount after checking your clothes at pickup. | 6 items | Rs. 1,240 | Pickup details |
+
+=== hi-fi-4-pickup-details-full-scroll  (Hi-fi 4 · Pickup details (full scroll), 390x1060)
+| LaunderMate · Pickup details (compact location) | Pickup details | Step 4 of 4 | Your details | Full name | Phone number | +92 | We'll call or message this number to confirm your pickup. | Email | (optional) | For your order receipt. After ordering, you can save your details with it. | Pickup address | Use my current location | Pickup day | {{d.top}} | {{d.num}} | Oct | Pickup time | {{t.label}} | Full | 6 items | Rs. 1,240 | Place order |
+
+=== hi-fi-5-pickup-scheduled  (Hi-fi 5 · Pickup scheduled, 390x844)
+| LaunderMate · Pickup scheduled (card + actions) | Pickup scheduled | #LD-1024 | Our rider comes | tomorrow | Sat 3 Oct · 12 – 3 pm | [House 12, Street 4, Block B] · | Change | Back by | Tue 6 Oct | evening | Order details | 6 pcs · Rs. 1,240 estimated | Wash &amp; Iron · 5 | Dry Clean · 1 | {{remLabel}} | WhatsApp | Done |
+
+=== hi-fi-4-pickup-details-returning-customer-full-scroll  (Hi-fi 4 · Pickup details · returning customer (full scroll), 390x900)
+| LaunderMate · Pickup details (returning) | Pickup details | Step 4 of 4 | Ordering as | [Customer name] | name@email.com | +92 3XX XXXXXXX | Edit | Pickup address | {{a.name}} | {{a.line}} | Add address | Pickup day | {{d.top}} | {{d.num}} | Oct | Pickup time | {{t.label}} | Full | 6 items | Rs. 1,240 | Place order |
+
+=== hi-fi-4-pickup-details-error-state-full-scroll  (Hi-fi 4 · Pickup details · error state (full scroll), 390x1010)
+| LaunderMate · Pickup details (errors) | Pickup details | Step 4 of 4 | 3 details need a fix | Check the fields marked below, then place your order. Your clothes and pickup slot are saved. | Your details | Full name | Enter your name so the rider knows who to ask for | Phone number | +92 | Enter all 10 digits, e.g. 300 1234567 | Email | (optional) | For your order receipt. After ordering, you can save your details with it. | Pickup address | Use my current location | Add your house, street and area | 6 items | Rs. 1,240 | Place order |
+
+=== hi-fi-location-picker-map  (Hi-fi · Location picker (map), 390x844)
+| LaunderMate · Set pickup location | Pickup location | [Detected street address] | [Area, city] | Drag the map so the pin sits on your door. You'll add house details next. | Confirm location |
+
+=== hi-fi-location-access-off  (Hi-fi · Location access off, 390x844)
+| LaunderMate · Location access off | Location access is | off | We can't see where you are. Turn on location for LaunderMate in your phone's settings, or type your address instead. | Settings → LaunderMate → Location → | While using the app | Enter address manually | Try again |
+
+=== hi-fi-outside-service-area  (Hi-fi · Outside service area, 390x844)
+| LaunderMate · Outside service area | We pick up here | Outside service area | We don't pick up | here yet | [Detected street address] is outside the areas we cover. Pick another address, or message us and we'll let you know when we reach you. | Areas we cover | [Area 1] | [Area 2] | [Area 3] | [Area 4] | Contact us | Change address |
+
+=== hi-fi-orders-tab  (Hi-fi · Orders tab, 390x844)
+| LaunderMate · My orders | My | orders | In progress | #LD-1024 | Placed today · 6 pcs | Awaiting confirmation | Placed | Confirmed | Picked up | Delivered | Pickup | Sat 3 Oct, 12 – 3 pm | Services | Wash &amp; Iron, Dry Clean | Estimated total | Rs. 1,240 | Change pickup | View details | Past orders | #LD-0987 · Rs. 860 | Wash &amp; Iron, | Delivered 21 Sep · 4 pcs | Reorder | #LD-0951 · Rs. 1,400 | Dry Clean, | Delivered 8 Sep · 2 pcs | Reorder | Reorder adds the same clothes to a new order. You can change anything before placing it. | Orders |
+
+=== hi-fi-order-details-full-scroll  (Hi-fi · Order details (full scroll), 390x1130)
+| LaunderMate · Order details | #LD-1024 | Placed today, 10:42 am | Awaiting confirmation | Placed | Confirmed | Picked up | Delivered | Pickup | Change | Sat 3 Oct · 12 – 3 pm | Rider calls when nearby | Home | [House 12, Street 4, Block B] | Items | · 6 pcs | Wash &amp; Iron | Shirt | × 3 | Rs. 240 | Shalwar Kameez | × 2 | Rs. 300 | Dry Clean | Suit | × 1 | Rs. 700 | Instructions | Ink stain on the white shirt pocket. | Clothes (6 pcs) | Rs. 1,240 | Pickup &amp; delivery | Free | Estimated total | Rs. 1,240 | Final amount confirmed after we check your clothes at pickup. | Cancel order | Change pickup | Contact us |
+
+=== hi-fi-change-pickup-full-scroll  (Hi-fi · Change pickup (full scroll), 390x950)
+| LaunderMate · Change pickup | Change pickup | #LD-1024 | Was | Sat 3 Oct | 12 – 3 pm · Home | New | {{newDay}} | {{newSlot}} · {{newAddr}} | New day | {{d.top}} | {{d.num}} | Oct | New time | {{t.label}} | Full | Pickup address | {{a.name}} | {{a.line}} | Add address | You can change your pickup until the rider is on the way. We'll confirm the new time with you. | Save new pickup |
+
+=== hi-fi-orders-empty-state  (Hi-fi · Orders · empty state, 390x844)
+| LaunderMate · My orders (empty) | My | orders | No orders | yet | Your first pickup is a few taps away. Every order lands here, so you can track it and reorder in one tap. | Start an order | Free pickup &amp; delivery | Orders |
+
+=== hi-fi-contact-tab  (Hi-fi · Contact tab, 390x844)
+| LaunderMate · Contact us | We're here | to help | Questions about an order or pricing? Message us on WhatsApp. | launder | mate | [Opening hours] | [Shop address] | Chat on WhatsApp | Call us | Quick questions | Opens WhatsApp with your order number filled in. | Where is my order? | Change my pickup time | Ask about a price | Something else | Contact |
+
+=== hi-fi-cancel-order-sheet  (Hi-fi · Cancel order (sheet), 390x844)
+| LaunderMate · Cancel order | #LD-1024 | Placed today, 10:42 am | Awaiting confirmation | Placed | Confirmed | Picked up | Delivered | Pickup | Change | Sat 3 Oct · 12 – 3 pm | Rider calls when nearby | Home | [House 12, Street 4, Block B] | Items | · 6 pcs | Wash &amp; Iron | Shirt | × 3 | Rs. 240 | Shalwar Kameez | × 2 | Rs. 300 | Dry Clean | Suit | × 1 | Rs. 700 | Instructions | Ink stain on the white shirt pocket. | Clothes (6 pcs) | Rs. 1,240 | Pickup &amp; delivery | Free | Estimated total | Rs. 1,240 | Final amount confirmed after we check your clothes at pickup. | Cancel order | Change pickup | Contact us | Cancel this | order? | #LD-1024 · Pickup Sat 3 Oct, 12 – 3 pm. You can cancel until our rider is on the way. Nothing to pay. | Tell us why | (optional) | Changed my mind | Wrong items | Time doesn't suit me | Something else | Only the time doesn't work? | Change pickup | Yes, cancel order | Keep order |
+
+=== hi-fi-order-details-cancelled-full-scroll  (Hi-fi · Order details · cancelled (full scroll), 390x1040)
+| LaunderMate · Order details · cancelled | #LD-1024 | Placed today, 10:42 am | Cancelled | Cancelled today, 11:05 am | You cancelled this order. Nothing to pay. | Pickup | Sat 3 Oct · 12 – 3 pm | Pickup slot released | Home | [House 12, Street 4, Block B] | Items | · 6 pcs | Wash &amp; Iron | Shirt | × 3 | Rs. 240 | Shalwar Kameez | × 2 | Rs. 300 | Dry Clean | Suit | × 1 | Rs. 700 | Instructions | Ink stain on the white shirt pocket. | Clothes (6 pcs) | Rs. 1,240 | Pickup &amp; delivery | Free | To pay | Rs. 1,240 | Rs. 0 | This order was cancelled, so there's nothing to pay. | Contact us | Reorder |
+
+=== hi-fi-profile-tab-full-scroll  (Hi-fi · Profile tab (full scroll), 390x930)
+| LaunderMate · Profile | Your | profile | [Customer name] | name@email.com | +92 3XX XXXXXXX | Edit | Saved to your account. Changes here fill in your next order automatically. | Saved addresses | Home | Default | [House, street, area] | Work | [Office address] | Add address | More | Help &amp; contact | Prices &amp; terms | Privacy policy | Log out | Delete account | Profile |
+
+=== hi-fi-edit-profile  (Hi-fi · Edit profile, 390x844)
+| LaunderMate · Edit profile | Edit profile | Full name | Email | Verified | Used to log in and for receipts. | Change email | Contact number | +92 | Our rider calls this number about pickups. | Save changes |
+
+=== hi-fi-add-edit-address  (Hi-fi · Add / edit address, 390x844)
+| LaunderMate · Edit address | Edit address | Save as | {{l.name}} | Adjust pin | House, street, area | [House 12, Street 4, Block B] | Default address | Filled in on every new order | Delete this address | Save address |
+
+=== hi-fi-prices-terms-full-scroll  (Hi-fi · Prices & terms (full scroll), 390x1860)
+| LaunderMate · Prices &amp; terms | Prices &amp; terms | {{t.name}} | {{svcName}} | {{svcDesc}} | {{g.name}} | {{r.name}} | {{r.note}} | {{r.price}} | Prices are per piece unless noted. We confirm the final amount after checking your clothes at pickup. | Good to | know | Pickup &amp; delivery | Free. [Your pickup &amp; delivery terms] | Damaged or lost items | [Damage &amp; lost item policy] | Payment | [Payment terms] |
+
+=== hi-fi-privacy-policy-full-scroll  (Hi-fi · Privacy policy (full scroll), 390x1420)
+| LaunderMate · Privacy policy | Privacy policy | The | short | version | We only collect what we need to pick up, clean and deliver your laundry. We never sell your details. | What we collect | When you order or make an account, we keep: | Your name, phone number and email | Pickup addresses and your map pin | Your orders: clothes, services, instructions and totals | Basic device info, so the app works and we can fix bugs | Why we use it | To schedule pickups, call you about them, deliver your clothes back, send your order receipt and log-in codes, and fill in your details next time. | Who sees it | Our team and riders see your name, phone and address for your pickup. We use trusted services to send emails and run the app. They only get what they need for that job. | How long we keep it | While you have an account, plus [time period] after your last order for our records. Guest orders are kept for [time period]. | Your choices | You can edit your details in Profile anytime, or delete your account from Profile → Delete account. Ask us for a copy of your data at any time. | Questions? | Message us from Help &amp; contact, or email [privacy email]. We reply within [time]. | Last updated [date]. If we change this policy, we'll tell you in the app before it applies. |
+
+=== hi-fi-log-out-sheet  (Hi-fi · Log out (sheet), 390x844)
+| LaunderMate · Log out | Your | profile | [Customer name] | name@email.com | +92 3XX XXXXXXX | Edit | Saved to your account. Changes here fill in your next order automatically. | Saved addresses | Home | Default | [House, street, area] | Work | [Office address] | Add address | More | Help &amp; contact | Prices &amp; terms | Privacy policy | Log out | Delete account | Profile | Log | out? | Your addresses and orders stay saved in your account. Log back in with | name@email.com | anytime. | Log out | Cancel |
+
+=== hi-fi-delete-account-sheet  (Hi-fi · Delete account (sheet), 390x844)
+| LaunderMate · Delete account | Your | profile | [Customer name] | name@email.com | +92 3XX XXXXXXX | Edit | Saved to your account. Changes here fill in your next order automatically. | Saved addresses | Home | Default | [House, street, area] | Work | [Office address] | Add address | More | Help &amp; contact | Prices &amp; terms | Privacy policy | Log out | Delete account | Profile | Delete your | account? | This permanently removes your profile, saved addresses and order history from LaunderMate. You can't undo this. | Have an order in progress? Finish or cancel it first. | Delete my account | Keep my account |
+
+=== hi-fi-change-email  (Hi-fi · Change email, 390x844)
+| LaunderMate · Change email | Change email | Current email | name@email.com | Verified | New email | We'll send a code to your new email. Until you confirm it, you keep logging in with | name@email.com | . | Send code |
+
+=== hi-fi-placing-order-loading  (Hi-fi · Placing order (loading), 390x844)
+| LaunderMate · Placing order | Pickup details | Step 4 of 4 | Your details | Full name | Phone number | +92 | We'll call or message this number to confirm your pickup. | Email | (optional) | For your order receipt. After ordering, you can save your details with it. | Pickup address | Use my current location | Pickup day | {{d.top}} | {{d.num}} | Oct | Pickup time | {{t.label}} | Full | 6 items | Rs. 1,240 | Placing order… |
+
+=== hi-fi-couldn-t-place-order  (Hi-fi · Couldn't place order, 390x844)
+| LaunderMate · Couldn't place order | Pickup details | Step 4 of 4 | Couldn't place your order | Check your connection and try again. Your clothes and pickup slot stay saved. | Your details | Full name | Phone number | +92 | We'll call or message this number to confirm your pickup. | Email | (optional) | For your order receipt. After ordering, you can save your details with it. | Pickup address | Use my current location | Pickup day | {{d.top}} | {{d.num}} | Oct | Pickup time | {{t.label}} | Full | 6 items | Rs. 1,240 | Try again |
+
+=== hi-fi-5-pickup-scheduled-guest-save-details-full-scroll  (Hi-fi 5 · Pickup scheduled · guest, save details (full scroll), 390x1090)
+| LaunderMate · Pickup scheduled · save details | Pickup scheduled | #LD-1024 | Our rider comes | tomorrow | Sat 3 Oct · 12 – 3 pm | [House 12, Street 4, Block B] · | Change | Back by | Tue 6 Oct | evening | Save your details | for next time | We'll fill in your name, phone and address next time, and you can see your orders on any phone. | ayesha@gmail.com | Change | Send me a code | Use Google instead | Not now | Order details | 6 pcs · Rs. 1,240 estimated | Wash &amp; Iron · 5 | Dry Clean · 1 | {{remLabel}} | WhatsApp | Done |
+
+=== hi-fi-save-details-enter-code-sheet  (Hi-fi · Save details · enter code (sheet), 390x844)
+| LaunderMate · Save details · enter code | Pickup scheduled | #LD-1024 | Our rider comes | tomorrow | Sat 3 Oct · 12 – 3 pm | [House 12, Street 4, Block B] · | Change | Back by | Tue 6 Oct | evening | Save your details | for next time | We'll fill in your name, phone and address next time, and you can see your orders on any phone. | ayesha@gmail.com | Change | Send me a code | Use Google instead | Not now | Order details | 6 pcs · Rs. 1,240 estimated | Wash &amp; Iron · 5 | Dry Clean · 1 | {{remLabel}} | WhatsApp | Done | Check your | email | Enter the 6-digit code we sent to | ayesha@gmail.com | 4 | 7 | 1 | Can't find it? Check spam. | Resend code in 0:24 | Verify &amp; save details |
+
+=== hi-fi-pickup-scheduled-details-saved  (Hi-fi · Pickup scheduled · details saved, 390x860)
+| LaunderMate · Pickup scheduled · details saved | Pickup scheduled | #LD-1024 | Our rider comes | tomorrow | Sat 3 Oct · 12 – 3 pm | [House 12, Street 4, Block B] · | Change | Back by | Tue 6 Oct | evening | Details saved | You're logged in as | ayesha@gmail.com | . Next time, everything is filled in. | Order details | 6 pcs · Rs. 1,240 estimated | Wash &amp; Iron · 5 | Dry Clean · 1 | {{remLabel}} | WhatsApp | Done |
+
+=== hi-fi-log-in-or-sign-up-email  (Hi-fi · Log in or sign up · email, 390x844)
+| LaunderMate · Log in or sign up | Log in | or sign up | Enter your email and we'll send you a 6-digit code. Works whether you're new or coming back. | Email | Send code | or | Continue with Google | New here? | No account needed. Just order. | Start an order |
+
+=== hi-fi-log-in-enter-code  (Hi-fi · Log in · enter code, 390x844)
+| LaunderMate · Enter code | Check your | email | We sent a 6-digit code to | name@email.com | · | Change | {{b.digit}} | Open email app | Can't find it? Check your spam folder. | Resend code in 0:24 | Verify &amp; continue | Enter all 6 digits |
+
+=== hi-fi-enter-code-wrong-code  (Hi-fi · Enter code · wrong code, 390x844)
+| LaunderMate · Wrong code | Check your | email | We sent a 6-digit code to | name@email.com | · | Change | 4 | 7 | 1 | 9 | 0 | 2 | That code isn't right. Check the latest email and try again. | Open email app | Can't find it? Check your spam folder. | Resend code in 0:24 | Verify &amp; continue |
+
+=== hi-fi-enter-code-expired  (Hi-fi · Enter code · expired, 390x844)
+| LaunderMate · Code expired | Check your | email | We sent a 6-digit code to | name@email.com | · | Change | 4 | 7 | 1 | 9 | 2 | 0 | This code has expired | Codes work for 10 minutes. Send a new one and we'll email it right away. | Send a new code | Use a different email |
+
+=== hi-fi-complete-your-profile-first-log-in  (Hi-fi · Complete your profile (first log-in), 390x844)
+| LaunderMate · Complete your profile | Almost | done | Add your details once. We'll fill them in on every order. | Logged in as | name@email.com | Verified | Full name | Phone number | +92 | Our rider calls this number about pickups. | Pickup address | (optional) | Use my current location | Save &amp; continue | I'll do this later |
+
+=== hi-fi-profile-tab-logged-out  (Hi-fi · Profile tab · logged out, 390x844)
+| LaunderMate · Profile (logged out) | Your | profile | Save your | details | Log in to save your addresses and details. Your orders show up on any phone. | Log in | No account needed to order. | More | Help &amp; contact | Prices &amp; terms | Privacy policy | Profile |
+
+=== hi-fi-orders-tab-logged-out  (Hi-fi · Orders tab · logged out, 390x844)
+| LaunderMate · Orders (logged out) | My | orders | Log in to see all your orders on any phone | Showing orders placed on this phone. | Log in | In progress | #LD-1024 | Placed today · 6 pcs | Awaiting confirmation | Placed | Confirmed | Picked up | Delivered | Pickup | Sat 3 Oct, 12 – 3 pm | Services | Wash &amp; Iron, Dry Clean | Estimated total | Rs. 1,240 | Change pickup | View details | Past orders | #LD-1019 | Cancelled | Cancelled 28 Sep · | Rs. 640 | · 3 pcs | Orders |
+
+=== hi-fi-something-went-wrong  (Hi-fi · Something went wrong, 390x844)
+| LaunderMate · Something went wrong | Something went | wrong | That's on us, not you. Your basket is saved. Try again in a moment. | Error 500 | Try again | Go to home |
+
+=== hi-fi-page-not-found-404  (Hi-fi · Page not found (404), 390x844)
+| LaunderMate · Page not found | 404 | This page went | missing | Like a lost sock, it happens. The link may be old or typed wrong. | Go to home | Help &amp; contact |
+
+=== hi-fi-you-re-offline  (Hi-fi · You're offline, 390x844)
+| LaunderMate · You're offline | You're | offline | Check your Wi-Fi or mobile data. Your basket and pickup details are saved on this phone. | Waiting for connection… | Try again |
+
+=== desktop-1440-app-as-a-centred-column  (Desktop · 1440 · app as a centred column, 1440x900)
+| LaunderMate · Desktop (1440) | launder | mate | Prices | Help | Log in | Free pickup &amp; delivery | Cash on delivery | Laundry, picked up | from your | door. | Choose your clothes, pick a time, and our rider does the rest. Pay cash when your clothes come back. | 1 | Choose clothes | 2 | Pick a time | 3 | We pick up &amp; deliver | launder | mate | What&nbsp; | Services | &nbsp;do you need? | Pick one or more. You'll add clothes next. | {{s.name}} | from | {{s.price}} | Selected | {{countLabel}} | Choose clothes | Nothing selected | Pick a service | Choose clothes | Home |
+
+=== email-log-in-code-600  (Email · log-in code (600), 600x700)
+| LaunderMate · Email · log-in code | LaunderMate | &lt;hello@laundermate.shop&gt; | 10:42 | Your LaunderMate code is 123456 | Enter this code in LaunderMate to log in. It works for 10 minutes. | launder | mate | Your log-in | code | Enter this code in LaunderMate to log in. It works for 10 minutes. | 123 456 | Didn't ask for a code? You can ignore this email. Someone may have typed your email by mistake, and nobody can log in without this code. | launder | mate | Free pickup &amp; delivery · [Shop address] · | laundermate.shop | You got this email because someone asked to log in with name@email.com. |
+
+=== email-order-confirmation-600  (Email · order confirmation (600), 600x1340)
+| LaunderMate · Email · order confirmation | LaunderMate | &lt;hello@laundermate.shop&gt; | 10:42 | Pickup scheduled for Sat 3 Oct · #LD-1024 | Hi Ayesha, our rider comes on Sat 3 Oct between 12 – 3 pm. Cash on delivery. | launder | mate | Pickup scheduled | #LD-1024 | Hi Ayesha, our rider comes on | Sat 3 Oct | between 12 – 3 pm | Pickup address | [House 12, Street 4, Block B] | [Area, city] | Back by | Tue 6 Oct | Evening | Your order | · 6 pcs | Wash &amp; Iron | Shirt | × 3 | Rs. 240 | Shalwar Kameez | × 2 | Rs. 300 | Dry Clean | Suit | × 1 | Rs. 700 | Clothes (6 pcs) | Rs. 1,240 | Pickup &amp; delivery | Free | Estimated total | Rs. 1,240 | Cash on delivery | Pay the rider when your clothes come back. We confirm the final amount after checking your clothes at pickup. | View your order | Need to change something? Reply to this email or message us on WhatsApp at [Phone Number]. | launder | mate | Free pickup &amp; delivery · [Shop address] · | laundermate.shop | You got this email because you placed an order with LaunderMate. |
+
+=== showcase  (Showcase, 1600x1000)
+| LaunderMate · Showcase | launder | mate | Laundry pickup in a | few taps | Pick services, add clothes, choose a pickup slot. That's the whole order. | Wash &amp; Iron | Dry Clean | Iron Only | Wash Only | Fresh press · design system 1.0 |
+
+=== ds-01-brand  (DS 01 · Brand, 1440x1000)
+| LaunderMate design system · Brand | 01 — Brand | Fresh | press | LaunderMate's look: soft colours that each belong to one service, ink-black for every action, an editorial italic for feeling, and the laundry tag for moments that are done. | launder | mate | Primary lockup · mark + wordmark | launder | mate | Reversed | App icon | 56 px | Favicon | The porthole mark | Colour = service | Each service owns one pastel. It follows the service everywhere, so people recognise it without reading. | Choose clothes | Ink = action | Black is kept for what you can press or have picked: buttons, steppers, the cart bar, the nav dock. | freshen up | Italic = feeling | One or two warm words per screen in Instrument Serif italic. Never on buttons, labels or prices. | The tag = done | A dry-cleaning tag, with a punched hole and a tear line, marks finished moments: the confirmation and the receipt. |
+
+=== ds-02-colour  (DS 02 · Colour, 1440x1050)
+| LaunderMate design system · Colour | 02 — Colour | One service, | one colour | Four soft service colours sit on warm Soap and white Cotton, and Ink does the talking. Text on any pastel is Ink or Graphite, never lighter. | Wash &amp; Iron | Sky | #C7E6FD | Dry Clean | Lemon | #F1F1A1 | Iron Only | Mint | #CBEBD0 | Wash Only | Lilac | #E1D6F9 | Ink | #141414 | Text, buttons, the dock | Graphite | #55534E | Secondary text | Pebble | #6B6862 | Captions on Soap and Cotton | Line | #E2DFD8 | Borders and dividers | Soap | #F5F3EF | App background | Cotton | #FFFFFF | Cards and fields | Peach | #FDD9C2 | Status and alerts, never a service | Sky follows Wash &amp; Iron through the whole order | Wash &amp; Iron | Picked on Home | Wash &amp; Iron | 5 | Dry Clean | Becomes its tab | Tints added items | Wash &amp; Iron · 5 | Labels the receipt | Our rider comes | tomorrow | Becomes the ticket |
+
+=== ds-03-typography  (DS 03 · Typography, 1440x1210)
+| LaunderMate design system · Typography | 03 — Typography | Urbanist, with an | italic voice | Urbanist is geometric and friendly at every size. Instrument Serif Italic adds a warm, editorial note in just a few words. | Aa | Urbanist | Everything you read and tap: headings, body, labels, prices. | Medium 500 | Semibold 600 | Bold 700 | ExtraBold 800 | ABCDEFGHIJKLMNOPQRSTUVWXYZ | abcdefghijklmnopqrstuvwxyz | 0123456789 · Rs. 1,240 · +92 | Aa | Instrument Serif Italic | Feeling words only: one or two per screen, never on buttons, labels or prices. | freshen up · tomorrow | to help · orders | Display | Instrument Serif Italic · 76 / 72 | tomorrow | Headline | 800 · 34 / 36 · −3.5% · italic accent 40 | What can we | freshen up | today? | Title L | 800 · 22 / 26 · −2% | Review order | Title | 800 · 17 / 22 · −1% | Wash &amp; Iron | Body | 500 · 15 / 21 · Graphite | Pick one or more. You'll add clothes next. | Label | 800 · 13 / 16 | Full name | Caption | 600 · 12.5 / 17 · Pebble | Formal or casual | Overline | 800 · 11 / 14 · +8% · caps | Past orders | Price | 800 · 20–26 · −2% | Rs. 1,240 |
+
+=== ds-04-iconography  (DS 04 · Iconography, 1440x1160)
+| LaunderMate design system · Iconography | 04 — Iconography | Offset- | print | icons | Drawn for LaunderMate: a bold ink line with a soft colour layer printed slightly off-register, like the stamp on a laundry tag. | Anatomy | 32 px grid, 3 px padding | 1.75 px ink line, round caps and joins | Colour layer in the service colour, shifted 2 px right and down | On a coloured tile the layer turns white | Wash &amp; Iron | Dry Clean | Iron Only | Wash Only | Clothing and household · 32 px | Shown in all four colours; in the app the layer matches the active service tab | Shirt | Shalwar Kameez | Trouser | T-shirt | Kurta | Suit | Waistcoat | Ladies suit | Dupatta | Abaya | School uniform | Sneakers | Leather shoes | Bedsheet | Blanket | Curtain | Interface · 24 px, line only | 1.8 px stroke · the colour layer appears only on the active nav item | Home | Orders | Chat | Profile | Next | Back | Open | Add | Remove | Done | Edit | Address | Locate | Time | Date | Remind | Call | Photo | Info | Reorder | Delete | Pickup | Cleaning | Delivery | Work | Log out | Fresh | Close | Active nav |
+
+=== ds-05-components  (DS 05 · Components, 1600x1440)
+| LaunderMate design system · Components | 05 — Components | Pills, tiles and | tags | Everything is round and soft to the touch. Targets are 44 px or more, cards are 20–28 px round, and anything you can press is a pill. | Buttons | Selected | 2 services | Choose clothes | Primary · 68 · Ink pill: what you picked on the left, the next step in a white pill | Nothing selected | Pick a service | Choose clothes | Disabled · greyed out, and the left side says what's missing | Done | Change pickup | Solid for the next step · outline for the alternative | Contact us | Quiet · white on Soap, Soap on white | Chat on WhatsApp | On Ink · white pill, outline for secondary | Edit | Reorder | Small actions · back, edit, reorder · always a 44 px hit area | Stepper | Add | 3 | 108 × 44 in both states, so rows never jump. The first tap turns it Ink. | Service card | Iron Only | from | Rs. 30 | Wash &amp; Iron | from | Rs. 60 | Idle on white (shown on Soap here) · selected floods with its colour, the icon layer turns white, the check turns Ink | Service tabs and filters | Wash &amp; Iron | 5 | Dry Clean | 1 | All | Clothes | Shoes | Household | One tab per service picked on Home, coloured when active, with a live count. Filters are quieter: text with an Ink underline. | Item row | Shirt | Formal or casual | Rs. 80 | 3 | Trouser / Jeans | Rs. 90 | Add | Added items get a tile in the service colour, so the list shows what's in the order at a glance. | Fields | Full name | e.g. Ayesha Khan | Full name | Ayesha Khan | Phone number | +92 | 3XX XXXXXXX | We'll call or message this number to confirm your pickup. | 56 tall, 18 round · Line border at rest, 2 px Ink when focused · label always above | Day and time | Today | 2 | Oct | Sat | 3 | Oct | Sun | 4 | Oct | Mon | 5 | Oct | 12 – 3 pm | 6 – 9 pm | Full | Selected is Ink · full slots go dashed with a Peach tag and can't be picked | Chips and status | Wash &amp; Iron · 5 | Dry Clean · 1 | Iron Only | Wash Only | Awaiting confirmation | Confirmed | Delivered | Default | Service chips use the service colour · order status uses Peach, outline or Ink, never a service colour | Cart bar | 6 items | Rs. 1,240 | Review | Floats above the list from the first item. The 187 px white pill says the next step: Review, Pickup details, Place order. | Nav dock | Home | Home · Orders · Contact · Profile. The active tab opens into a white pill with its label. Hidden during the order steps. | The tag | Service-colour card, 28 round, with a punched hole and a tear line notched into both edges. Used for the confirmation; the receipt total reuses the notch. | Our rider comes | tomorrow | Sat 3 Oct · 12 – 3 pm | Back by Tue 6 Oct | Rs. 1,240 |
+
