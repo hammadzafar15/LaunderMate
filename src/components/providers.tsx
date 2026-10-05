@@ -16,7 +16,7 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Load cart / checkout / guest orders saved on this phone.
     useStore.persist.rehydrate();
-    // Register the service worker (push reminders + offline fallback).
+    // Register the service worker for push reminders.
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
       navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(() => {});
     }

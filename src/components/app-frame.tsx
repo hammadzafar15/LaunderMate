@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon, Logo } from "./icons";
 import { Toaster } from "./ui";
-import { OfflineOverlay } from "./offline";
 import { useSession } from "@/lib/data";
 
 const deco = (s: React.CSSProperties): React.CSSProperties => ({ position: "absolute", ...s });
@@ -20,7 +19,6 @@ export function AppFrame({ children }: { children: ReactNode }) {
         <div className="lm-phone">
           {children}
           <Toaster />
-          <OfflineOverlay />
         </div>
       </section>
     </div>
