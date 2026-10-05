@@ -37,7 +37,7 @@ export default function PricesPage() {
           {catalog.services.map((x) => {
             const on = x.id === svc.id;
             return (
-              <button key={x.id} type="button" aria-pressed={on} onClick={() => setTab(x.id)} style={{ color: C.ink, height: 52, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${on ? C.ink : C.white}`, background: on ? x.colour : C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, cursor: "pointer", transition: "background-color 0.2s ease" }}>
+              <button key={x.id} type="button" aria-pressed={on} onClick={() => setTab(x.id)} style={{ color: C.ink, height: 52, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${on ? C.ink : C.white}`, background: on ? x.colour : C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, cursor: "pointer", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
                 <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, background: x.colour, boxShadow: "inset 0 0 0 1.5px #141414" }} />
                 {x.name}
               </button>

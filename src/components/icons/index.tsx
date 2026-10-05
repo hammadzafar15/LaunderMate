@@ -10,14 +10,16 @@ interface IconProps {
   /** Optional colour layer (path) drawn 1.5 px off-register, like the active nav icons. */
   fill?: [string, string];
   linecap?: "round" | "butt";
+  /** Draws the line in when it mounts (see .lm-draw). */
+  draw?: boolean;
 }
 
 /** 24 px line icon from the design (DS 04 · Interface). */
-export function Icon({ name, size = 22, stroke = 1.9, color = "currentColor", style, fill, linecap = "round" }: IconProps) {
+export function Icon({ name, size = 22, stroke = 1.9, color = "currentColor", style, fill, linecap = "round", draw }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0, ...style }}>
       {fill && <path d={fill[1]} fill={fill[0]} transform="translate(1.5 1.5)" />}
-      <path d={uiIcons[name]} stroke={color} strokeWidth={stroke} strokeLinecap={linecap} strokeLinejoin="round" />
+      <path d={uiIcons[name]} className={draw ? "lm-draw" : undefined} pathLength={draw ? 1 : undefined} stroke={color} strokeWidth={stroke} strokeLinecap={linecap} strokeLinejoin="round" />
     </svg>
   );
 }

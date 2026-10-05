@@ -54,7 +54,7 @@ export function DayPicker({ days, value, onChange, title = "Pickup day" }: { day
                 justifyContent: "center",
                 gap: 2,
                 cursor: closed ? "not-allowed" : "pointer",
-                transition: "background-color 0.2s ease",
+                transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)",
               }}
             >
               <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: sub }}>{d.day === today ? "Today" : weekday(d.day)}</span>
@@ -111,7 +111,7 @@ export function SlotPicker({ day, value, onChange, title = "Pickup time", keepSl
                   justifyContent: "center",
                   gap: 8,
                   cursor: full ? "not-allowed" : "pointer",
-                  transition: "background-color 0.2s ease",
+                  transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)",
                 }}
               >
                 <span style={{ textDecoration: full ? "line-through" : "none" }}>{t.label}</span>

@@ -57,7 +57,8 @@ export default function PickupScheduledPage({ params }: { params: Promise<{ numb
             aria-pressed={o.reminder_on}
             onClick={toggleReminder}
             disabled={remBusy}
-            style={{ alignSelf: "center", height: 40, marginTop: -8, padding: "0 14px", borderRadius: 999, border: 0, background: o.reminder_on ? C.peach : "transparent", color: o.reminder_on ? C.ink : C.graphite, display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, cursor: "pointer", transition: "background-color 0.2s ease" }}
+            className="lm-after-tag"
+            style={{ alignSelf: "center", height: 40, marginTop: -8, padding: "0 14px", borderRadius: 999, border: 0, background: o.reminder_on ? C.peach : "transparent", color: o.reminder_on ? C.ink : C.graphite, display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, cursor: "pointer", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}
           >
             <Icon name="remind" size={16} stroke={2} />
             {remBusy ? "One moment…" : o.reminder_on ? "Reminder on · 1 hour before" : "Remind me 1 hour before"}
@@ -65,9 +66,9 @@ export default function PickupScheduledPage({ params }: { params: Promise<{ numb
         )}
 
         {justSaved && (
-          <section role="status" style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 24, background: C.mint }}>
-            <span style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 22, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Icon name="check" size={20} stroke={3} color="#FFFFFF" />
+          <section role="status" className="lm-rise" style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 24, background: C.mint }}>
+            <span className="lm-pop" style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 22, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Icon name="check" size={20} stroke={3} color="#FFFFFF" draw />
             </span>
             <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <span style={{ fontSize: 17, fontWeight: 800 }}>Details saved</span>
@@ -153,9 +154,9 @@ function SaveDetails({ order, googleOn, onSaved, onDismiss }: { order: Order; go
   }
 
   return (
-    <section aria-labelledby="lm-save-h" style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 12, padding: 16, borderRadius: 28, background: C.white }}>
+    <section aria-labelledby="lm-save-h" className="lm-save-in" style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 12, padding: 16, borderRadius: 28, background: C.white }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <span style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 16, background: C.soap, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <span className="lm-save-icon" style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 16, background: C.soap, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Icon name="profile" size={24} stroke={1.8} fill={[C.lilac, "M15.5 8.5 a3.5 3.5 0 1 1 -7 0 a3.5 3.5 0 1 1 7 0 Z M5 20 Q5.5 14.5 12 14.5 Q18.5 14.5 19 20 Z"]} />
         </span>
         <h2 id="lm-save-h" style={{ margin: 0, fontSize: 21, lineHeight: 1.12, fontWeight: 800, letterSpacing: "-0.02em" }}>

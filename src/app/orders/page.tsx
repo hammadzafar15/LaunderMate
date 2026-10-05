@@ -53,7 +53,7 @@ export default function OrdersPage() {
               setTab(next);
               tabButtons.current[next]?.focus();
             }}
-            style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: tab === t.id ? C.sky : "transparent", color: tab === t.id ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease", padding: "0 6px" }}
+            style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: tab === t.id ? C.sky : "transparent", color: tab === t.id ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)", padding: "0 6px" }}
           >
             <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.label}</span>
             {!loading && t.count > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 6px", boxSizing: "border-box", borderRadius: 11, background: tab === t.id ? C.ink : "#EDEBE6", color: tab === t.id ? C.white : C.ink, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{t.count}</span>}

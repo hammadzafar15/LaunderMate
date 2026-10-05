@@ -23,7 +23,7 @@ export function CodeInput({ value, onChange, state = "idle", variant = "page", a
 
   return (
     <div style={{ position: "relative" }}>
-      <div role="group" aria-label="6-digit code" style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 8 }} onClick={() => ref.current?.focus()}>
+      <div role="group" aria-label="6-digit code" className={state === "error" ? "lm-shake" : undefined} style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 8 }} onClick={() => ref.current?.focus()}>
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const d = value[i] ?? "";
           const active = focused && state === "idle" && i === Math.min(value.length, 5) && value.length < 6;
@@ -46,7 +46,7 @@ export function CodeInput({ value, onChange, state = "idle", variant = "page", a
             bg = variant === "sheet" ? C.soap : "transparent";
           }
           return (
-            <span key={i} aria-hidden="true" style={{ height: 64, boxSizing: "border-box", borderRadius: 18, border, background: bg, color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800, transition: "background-color 0.2s ease" }}>
+            <span key={i} aria-hidden="true" style={{ height: 64, boxSizing: "border-box", borderRadius: 18, border, background: bg, color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800, transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
               {d}
               {active && !d && <span style={{ width: 2, height: 26, borderRadius: 1, background: C.ink, animation: "lmBlink 1s steps(1) infinite" }} />}
             </span>

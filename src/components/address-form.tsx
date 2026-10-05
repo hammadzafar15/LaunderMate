@@ -129,7 +129,7 @@ export function AddressForm({ session, id }: { session: Session; id: string | "n
             {labels.map((l) => {
               const on = d.label === l.id;
               return (
-                <button key={l.id} type="button" role="radio" aria-checked={on} onClick={() => setD({ ...d, label: l.id })} style={{ color: C.ink, height: 52, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${on ? C.ink : C.white}`, background: on ? l.colour : C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, cursor: "pointer", transition: "background-color 0.2s ease" }}>
+                <button key={l.id} type="button" role="radio" aria-checked={on} onClick={() => setD({ ...d, label: l.id })} style={{ color: C.ink, height: 52, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${on ? C.ink : C.white}`, background: on ? l.colour : C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, cursor: "pointer", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
                   <Icon name={l.icon} size={20} />
                   {l.name}
                 </button>
@@ -184,8 +184,8 @@ export function AddressForm({ session, id }: { session: Session; id: string | "n
             <span style={{ fontSize: 15, fontWeight: 800 }}>Default address</span>
             <span style={{ fontSize: 13, fontWeight: 600, color: C.graphite }}>Filled in on every new order</span>
           </span>
-          <span style={{ width: 52, height: 32, flexShrink: 0, boxSizing: "border-box", borderRadius: 16, padding: 3, background: d.isDefault ? C.ink : C.disabled, display: "flex", justifyContent: d.isDefault ? "flex-end" : "flex-start", transition: "background-color 0.2s ease" }}>
-            <span style={{ width: 26, height: 26, borderRadius: 13, background: C.white, boxShadow: "0 2px 4px rgba(20, 20, 20, 0.2)" }} />
+          <span style={{ width: 52, height: 32, flexShrink: 0, boxSizing: "border-box", borderRadius: 16, padding: 3, background: d.isDefault ? C.ink : C.disabled, display: "flex", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
+            <span className="lm-knob" style={{ width: 26, height: 26, borderRadius: 13, background: C.white, translate: d.isDefault ? "20px 0" : "0 0", boxShadow: "0 2px 4px rgba(20, 20, 20, 0.2)" }} />
           </span>
         </button>
 

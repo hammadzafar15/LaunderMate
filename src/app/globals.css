@@ -166,13 +166,301 @@ a:focus-visible {
   }
 }
 
+/* ---------- Micro-animations ---------- */
+@keyframes lmEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lmRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes lmPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes lmSettle {
+  from {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes lmBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes lmShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(3.5px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(1px);
+  }
+}
+@keyframes lmFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Press feedback: tappable things give a little when pressed. Uses `scale` so inline transforms are untouched. */
+button,
+a {
+  transition: scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+button:not(:disabled):active,
+a:active {
+  scale: 0.97;
+}
+
+/* Screens fade in; the content of a scrolling column rises in, one block after another. */
+.lm-enter {
+  animation: lmEnter 0.24s ease-out;
+}
+main.lm-scroll > *,
+.lm-home-grid > * {
+  animation: lmRise 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+main.lm-scroll > :nth-child(2),
+.lm-home-grid > :nth-child(2) {
+  animation-delay: 0.04s;
+}
+main.lm-scroll > :nth-child(3),
+.lm-home-grid > :nth-child(3) {
+  animation-delay: 0.08s;
+}
+main.lm-scroll > :nth-child(4),
+.lm-home-grid > :nth-child(4) {
+  animation-delay: 0.12s;
+}
+main.lm-scroll > :nth-child(5) {
+  animation-delay: 0.16s;
+}
+main.lm-scroll > :nth-child(n + 6) {
+  animation-delay: 0.2s;
+}
+
+.lm-pop {
+  animation: lmPop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lm-settle {
+  animation: lmSettle 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lm-bump {
+  display: inline-block;
+  animation: lmBump 0.26s ease-out;
+}
+.lm-shake {
+  animation: lmShake 0.36s ease-out;
+}
+.lm-fill {
+  transform-origin: left center;
+  animation: lmFill 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards;
+}
+.lm-rise {
+  animation: lmRise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The arrow in a call-to-action nudges forward on hover. */
+.lm-cta > span:last-child > svg:last-child {
+  transition: translate 0.2s ease;
+}
+.lm-cta:hover > span:last-child > svg:last-child {
+  translate: 3px 0;
+}
+
+/* Switch knob slides instead of jumping. */
+.lm-knob {
+  transition: translate 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Order placed: the tag drops onto its hook and swings to rest ---------- */
+@keyframes lmTagSwing {
+  0% {
+    transform: translateY(-36px) rotate(-7deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  24% {
+    transform: translateY(0) rotate(4.5deg);
+  }
+  43% {
+    transform: rotate(-2.6deg);
+  }
+  61% {
+    transform: rotate(1.4deg);
+  }
+  77% {
+    transform: rotate(-0.6deg);
+  }
+  90% {
+    transform: rotate(0.2deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+/* The ink pill opens out from its check mark. */
+@keyframes lmPillOpen {
+  from {
+    clip-path: inset(0 calc(100% - 30px) 0 0 round 15px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 15px);
+  }
+}
+@keyframes lmDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lmSheen {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+@keyframes lmGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(225, 214, 249, 0);
+  }
+  35% {
+    box-shadow: 0 0 0 6px rgba(225, 214, 249, 0.95);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(225, 214, 249, 0);
+  }
+}
+@keyframes lmNudge {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  55% {
+    transform: rotate(6deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* Its own entrance replaces the generic rise. */
+main.lm-scroll > .lm-tag {
+  animation: none;
+}
+.lm-tag-swing {
+  transform-origin: 50% -48px; /* top of the hanger hook */
+  animation: lmTagSwing 1.7s ease-in-out 0.05s backwards;
+}
+.lm-tag-check {
+  animation: lmPop 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
+}
+.lm-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: lmDraw 0.32s ease-out 0.25s backwards;
+}
+.lm-tag-check .lm-draw {
+  animation-delay: 0.85s;
+}
+.lm-tag-pill {
+  animation: lmPillOpen 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.95s backwards;
+}
+.lm-tag-pill-text {
+  animation: lmEnter 0.3s ease-out 1.15s backwards;
+}
+/* One soft light sweep across the tag once it has settled. */
+.lm-tag-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 160% 0;
+  animation: lmSheen 1.1s ease-in-out 1.55s backwards;
+}
+
+/* What follows the tag waits for it to settle. */
+main.lm-scroll > .lm-after-tag {
+  animation: lmRise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 1.45s backwards;
+}
+/* "Save your details" arrives last, with a soft glow and a nudge of its icon to draw the eye. */
+main.lm-scroll > .lm-save-in {
+  animation:
+    lmRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 1.75s backwards,
+    lmGlow 1.1s ease-out 2.3s;
+}
+.lm-save-icon {
+  animation: lmNudge 0.7s ease-in-out 2.4s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  button:not(:disabled):active,
+  a:active {
+    scale: none;
   }
 }
 

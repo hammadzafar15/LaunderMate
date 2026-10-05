@@ -66,13 +66,13 @@ export default function HomePage() {
                   borderRadius: 28,
                   background: on ? s.colour : C.white,
                   cursor: "pointer",
-                  transition: "background-color 0.2s ease",
+                  transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)",
                 }}
               >
                 <span style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", width: "100%" }}>
                   <ServiceIcon id={s.id} layer={on ? "#FFFFFF" : s.colour} style={{ margin: "4px 0 0 -4px" }} />
                   {on ? (
-                    <span style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 14, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span className="lm-pop" style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 14, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <Icon name="check" size={14} stroke={3.2} color="#FFFFFF" />
                     </span>
                   ) : (
@@ -96,12 +96,13 @@ export default function HomePage() {
         {canGo ? (
           <Link
             href="/order/clothes"
+            className="lm-cta lm-rise"
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, height: 68, padding: "0 8px 0 18px", borderRadius: 999, background: C.ink, color: C.white, textDecoration: "none", boxShadow: shadowInk }}
           >
             <span style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
               <span aria-hidden="true" style={{ display: "flex", paddingLeft: 8 }}>
                 {chosen.map((s) => (
-                  <span key={s.id} style={{ width: 24, height: 24, marginLeft: -8, boxSizing: "border-box", borderRadius: 12, border: "2px solid #141414", background: s.colour }} />
+                  <span key={s.id} className="lm-pop" style={{ width: 24, height: 24, marginLeft: -8, boxSizing: "border-box", borderRadius: 12, border: "2px solid #141414", background: s.colour }} />
                 ))}
               </span>
               <span style={{ display: "flex", flexDirection: "column", gap: 1, minWidth: 0 }}>

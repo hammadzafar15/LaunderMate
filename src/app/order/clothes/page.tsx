@@ -56,11 +56,11 @@ export default function AddClothesPage() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setTab(s.id)}
-                  style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: on ? s.colour : "transparent", color: on ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease", padding: "0 6px" }}
+                  style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: on ? s.colour : "transparent", color: on ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)", padding: "0 6px" }}
                 >
                   <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.name}</span>
                   {c > 0 && (
-                    <span style={{ minWidth: 22, height: 22, padding: "0 6px", boxSizing: "border-box", borderRadius: 11, background: on ? C.ink : "#EDEBE6", color: on ? C.white : C.ink, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{c}</span>
+                    <span key={c} className="lm-bump" style={{ minWidth: 22, height: 22, padding: "0 6px", boxSizing: "border-box", borderRadius: 11, background: on ? C.ink : "#EDEBE6", color: on ? C.white : C.ink, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{c}</span>
                   )}
                 </button>
               );
@@ -94,8 +94,8 @@ export default function AddClothesPage() {
             const n = qty[lineKey(svc.id, i.id)] ?? 0;
             const price = catalog.priceOf(svc.id, i.id)!;
             return (
-              <div key={i.id} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
-                <span style={{ width: 54, height: 54, flexShrink: 0, borderRadius: 18, background: n > 0 ? svc.colour : C.soap, display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease" }}>
+              <div key={i.id} className="lm-rise" style={{ animationDelay: `${Math.min(idx, 8) * 0.03}s`, animationFillMode: "backwards", display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
+                <span style={{ width: 54, height: 54, flexShrink: 0, borderRadius: 18, background: n > 0 ? svc.colour : C.soap, display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
                   <ItemIcon id={i.id} layer={n > 0 ? "#FFFFFF" : svc.colour} />
                 </span>
                 <span style={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
