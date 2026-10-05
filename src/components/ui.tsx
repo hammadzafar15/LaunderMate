@@ -31,7 +31,7 @@ export const shadowInk = "0 18px 36px -18px rgba(20, 20, 20, 0.6)";
 export function Screen({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return (
     <div
-      className="lm-enter"
+      className="lm-screen"
       style={{
         height: "100%",
         minHeight: 0,
@@ -592,11 +592,11 @@ export function NavDock({ active }: { active: "home" | "orders" | "chat" | "prof
             key={t.href}
             href={t.href}
             aria-current="page"
-            className="lm-settle"
+            className="lm-nav-selected"
             style={{ flexGrow: 1, height: 52, borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 14, fontWeight: 800, textDecoration: "none" }}
           >
             <NavIcon name={t.name} active />
-            {t.label}
+            <span className="lm-nav-label">{t.label}</span>
           </Link>
         ) : (
           <Link
