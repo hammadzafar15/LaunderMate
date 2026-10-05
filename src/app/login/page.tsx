@@ -51,7 +51,7 @@ function Login() {
 
   return (
     <Screen>
-      <div aria-hidden="true" style={{ position: "relative", height: 244, flexShrink: 0, overflow: "hidden" }}>
+      <div aria-hidden="true" className="lm-login-art" style={{ position: "relative", overflow: "hidden" }}>
         <span style={{ position: "absolute", left: -46, top: 34, width: 230, height: 104, borderRadius: 999, background: C.sky, transform: "rotate(-14deg)" }} />
         <span style={{ position: "absolute", left: 238, top: -38, width: 176, height: 176, borderRadius: 88, background: C.lemon }} />
         <span style={{ position: "absolute", left: 196, top: 150, width: 230, height: 92, borderRadius: 999, background: C.mint, transform: "rotate(9deg)" }} />
@@ -59,16 +59,16 @@ function Login() {
         <span style={{ position: "absolute", left: 300, top: 118, width: 22, height: 22, boxSizing: "border-box", borderRadius: 11, border: "1.8px solid #141414", background: C.white, animation: "lmFloat 4.6s ease-in-out infinite" }} />
         <span style={{ position: "absolute", left: 112, top: 34, width: 14, height: 14, boxSizing: "border-box", borderRadius: 7, border: "1.6px solid #141414", background: C.peach, animation: "lmFloat 4s ease-in-out -1.2s infinite" }} />
         <span style={{ position: "absolute", left: 132, top: 196, width: 30, height: 30, boxSizing: "border-box", borderRadius: 15, border: "1.8px solid #141414", background: C.white, animation: "lmFloat 5.2s ease-in-out -2.4s infinite" }} />
-        <span style={{ position: "absolute", left: "calc(50% - 40px)", top: 78, width: 80, height: 80, borderRadius: 26, boxShadow: "0 24px 40px -18px rgba(20, 20, 20, 0.55)" }}>
+        <span style={{ position: "absolute", left: "calc(50% - 40px)", top: "calc(50% - 44px)", width: 80, height: 80, borderRadius: 26, boxShadow: "0 24px 40px -18px rgba(20, 20, 20, 0.55)" }}>
           <LogoMark size={80} />
         </span>
       </div>
-      <div style={{ position: "absolute", left: 16, top: 14, zIndex: 2 }}>
+      <div style={{ position: "absolute", left: 12, top: 14, zIndex: 2 }}>
         <BackButton href="/" />
       </div>
-      <form onSubmit={send} className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "4px 16px 16px", display: "flex", flexDirection: "column", gap: 18 }} noValidate>
+      <form onSubmit={send} className="lm-login-form" style={{ flex: "1 0 auto", padding: "4px 12px 16px", display: "flex", flexDirection: "column", gap: 18 }} noValidate>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <h1 style={{ margin: 0, fontSize: 38, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.04em" }}>
+          <h1 className="lm-login-title" style={{ margin: 0, fontSize: 38, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.04em" }}>
             Log in <Em size={46}>or sign up</Em>
           </h1>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.45, fontWeight: 500, color: C.graphite }}>Enter your email and we&apos;ll send you a 6-digit code. Works whether you&apos;re new or coming back.</p>
@@ -108,7 +108,7 @@ function Login() {
           </>
         )}
       </form>
-      <div style={{ margin: "0 16px max(16px, env(safe-area-inset-bottom))", display: "flex", alignItems: "center", gap: 12, padding: "12px 12px 12px 16px", borderRadius: 22, background: C.white, flexShrink: 0 }}>
+      <div style={{ margin: "0 12px max(16px, env(safe-area-inset-bottom))", display: "flex", alignItems: "center", gap: 12, padding: "12px 12px 12px 16px", borderRadius: 22, background: C.white, flexShrink: 0 }}>
         <span style={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: 1 }}>
           <span style={{ fontSize: 15, fontWeight: 800 }}>New here?</span>
           <span style={{ fontSize: 13, fontWeight: 600, color: C.graphite }}>No account needed. Just order.</span>

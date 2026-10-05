@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { C, DockArea, Em, Overline, PageTitle, Screen, Skeleton, StatusPill, StatusTracker, shadowInk } from "@/components/ui";
+import { C, DockArea, Em, PageTitle, Screen, Skeleton, StatusPill, StatusTracker, shadowInk } from "@/components/ui";
 import { useCatalog, useOrders, useSession } from "@/lib/data";
 import { dayLabel, dayMonth, orderNo, pcs, rs, shortDate, tsKey } from "@/lib/format";
 import { reorder } from "@/lib/reorder";
@@ -11,46 +12,78 @@ import { serviceIcons } from "@/components/icons/data";
 import type { Order } from "@/lib/types";
 import type { Catalog } from "@/lib/data";
 
+type OrdersTab = "progress" | "past";
+
 export default function OrdersPage() {
+  const [tab, setTab] = useState<OrdersTab>("progress");
+  const tabButtons = useRef<Record<OrdersTab, HTMLButtonElement | null>>({ progress: null, past: null });
   const session = useSession();
   const { catalog } = useCatalog();
   const orders = useOrders(session !== undefined);
   const list = orders.data ?? [];
   const active = list.filter((o) => ["awaiting_confirmation", "confirmed", "picked_up"].includes(o.status));
-  const past = list.filter((o) => !active.includes(o));
+  const past = list.filter((o) => o.status === "delivered" || o.status === "cancelled");
   const loading = session === undefined || orders.isLoading || !catalog;
 
   return (
     <Screen>
       <PageTitle plain="My" accent="orders" />
-      {loading ? (
-        <main style={{ flexGrow: 1, padding: "12px 16px", display: "flex", flexDirection: "column", gap: 12 }} role="status" aria-label="Loading orders">
-          <Skeleton h={14} r={7} style={{ width: 90 }} />
-          <Skeleton h={300} r={28} />
-          <Skeleton h={68} r={22} />
-        </main>
-      ) : list.length === 0 && session ? (
-        <EmptyOrders />
-      ) : (
-        <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
-          {!session && <LoginBanner />}
-          {list.length === 0 && !session ? (
-            <EmptyOrders inline />
-          ) : (
-            <>
-              {active.length > 0 && <Overline style={!session ? { marginTop: 8 } : undefined}>In progress</Overline>}
-              {active.map((o) => (
-                <ActiveCard key={o.id} order={o} catalog={catalog!} />
-              ))}
-              {past.length > 0 && <Overline style={{ marginTop: 8 }}>Past orders</Overline>}
-              {past.map((o) => (o.status === "cancelled" ? <CancelledRow key={o.id} order={o} /> : <PastRow key={o.id} order={o} catalog={catalog!} />))}
-              {past.some((o) => o.status === "delivered") && (
-                <p style={{ margin: "2px 4px 0", fontSize: 13, lineHeight: 1.4, fontWeight: 500, color: C.pebble }}>Reorder adds the same clothes to a new order. You can change anything before placing it.</p>
-              )}
-            </>
-          )}
-        </main>
-      )}
+      <div role="tablist" aria-label="Order status" style={{ display: "flex", gap: 4, padding: 4, margin: "8px 12px 0", borderRadius: 999, background: C.white, flexShrink: 0 }}>
+        {([
+          { id: "progress", label: "In progress", count: active.length },
+          { id: "past", label: "Past orders", count: past.length },
+        ] as const).map((t) => (
+          <button
+            key={t.id}
+            ref={(button) => { tabButtons.current[t.id] = button; }}
+            id={`orders-tab-${t.id}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            aria-controls="orders-panel"
+            tabIndex={tab === t.id ? 0 : -1}
+            onClick={() => setTab(t.id)}
+            onKeyDown={(event) => {
+              let next: OrdersTab;
+              if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = t.id === "progress" ? "past" : "progress";
+              else if (event.key === "Home") next = "progress";
+              else if (event.key === "End") next = "past";
+              else return;
+              event.preventDefault();
+              setTab(next);
+              tabButtons.current[next]?.focus();
+            }}
+            style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: tab === t.id ? C.sky : "transparent", color: tab === t.id ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease", padding: "0 6px" }}
+          >
+            <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.label}</span>
+            {!loading && t.count > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 6px", boxSizing: "border-box", borderRadius: 11, background: tab === t.id ? C.ink : "#EDEBE6", color: tab === t.id ? C.white : C.ink, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{t.count}</span>}
+          </button>
+        ))}
+      </div>
+      <main key={tab} role="tabpanel" id="orders-panel" aria-labelledby={`orders-tab-${tab}`} tabIndex={0} className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
+        {loading ? (
+          <div role="status" aria-label="Loading orders" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <Skeleton h={tab === "progress" ? 300 : 68} r={28} />
+            <Skeleton h={68} r={22} />
+          </div>
+        ) : (
+          <>
+            {!session && <LoginBanner />}
+            {tab === "progress" ? (
+              active.length === 0 ? <EmptyOrders tab="progress" /> : active.map((o) => <ActiveCard key={o.id} order={o} catalog={catalog!} />)
+            ) : past.length === 0 ? (
+              <EmptyOrders tab="past" />
+            ) : (
+              <>
+                {past.map((o) => (o.status === "cancelled" ? <CancelledRow key={o.id} order={o} /> : <PastRow key={o.id} order={o} catalog={catalog!} />))}
+                {past.some((o) => o.status === "delivered") && (
+                  <p style={{ margin: "2px 4px 0", fontSize: 13, lineHeight: 1.4, fontWeight: 500, color: C.pebble }}>Reorder adds the same clothes to a new order. You can change anything before placing it.</p>
+                )}
+              </>
+            )}
+          </>
+        )}
+      </main>
       <DockArea active="orders" />
     </Screen>
   );
@@ -71,9 +104,9 @@ function LoginBanner() {
   );
 }
 
-function EmptyOrders({ inline }: { inline?: boolean }) {
+function EmptyOrders({ tab }: { tab: OrdersTab }) {
   return (
-    <main className={inline ? undefined : "lm-scroll"} style={{ flexGrow: 1, padding: inline ? "8px 0 0" : "12px 16px 24px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center" }}>
+    <div style={{ flexGrow: 1, padding: "8px 0", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, textAlign: "center" }}>
       <div aria-hidden="true" style={{ position: "relative", width: 240, height: 210, flexShrink: 0 }}>
         <span style={{ position: "absolute", left: 30, top: 10, width: 180, height: 180, borderRadius: 90, background: C.sky }} />
         <span style={{ position: "absolute", left: 0, top: 128, width: 96, height: 44, borderRadius: 999, background: C.lemon, transform: "rotate(-10deg)" }} />
@@ -90,10 +123,10 @@ function EmptyOrders({ inline }: { inline?: boolean }) {
         </svg>
       </div>
       <h2 style={{ margin: "4px 0 0", fontSize: 28, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.03em" }}>
-        No orders <Em size={34}>yet</Em>
+        {tab === "progress" ? <>No orders <Em size={34}>in progress</Em></> : <>No past orders <Em size={34}>yet</Em></>}
       </h2>
       <p style={{ margin: 0, maxWidth: 290, fontSize: 15, lineHeight: 1.45, fontWeight: 500, color: C.graphite }}>
-        Your first pickup is a few taps away. Every order lands here, so you can track it and reorder in one tap.
+        {tab === "progress" ? "Your next pickup will appear here. Start an order to schedule one." : "Delivered and cancelled orders appear here. You can reorder a delivered order in one tap."}
       </p>
       <Link href="/" style={{ marginTop: 10, alignSelf: "stretch", height: 60, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 800, textDecoration: "none", boxShadow: shadowInk }}>
         Start an order
@@ -103,7 +136,7 @@ function EmptyOrders({ inline }: { inline?: boolean }) {
         <Icon name="scooter" size={16} stroke={1.8} />
         Free pickup &amp; delivery
       </span>
-    </main>
+    </div>
   );
 }
 

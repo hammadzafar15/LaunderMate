@@ -59,7 +59,7 @@ export default function ChangePickupPage({ params }: { params: Promise<{ number:
     return (
       <Screen>
         <TopBar title="Change pickup" sub={orderNo(o.number)} backHref={`/orders/${o.number}`} />
-        <main style={{ padding: 16 }}>
+        <main style={{ padding: "16px 12px" }}>
           <AlertBox title="The pickup can't be changed any more" tone="peach">
             Our rider is already on the way or the order is finished. Message us if you need help.
           </AlertBox>
@@ -110,7 +110,7 @@ export default function ChangePickupPage({ params }: { params: Promise<{ number:
   return (
     <Screen>
       <TopBar title="Change pickup" sub={orderNo(o.number)} backHref={`/orders/${o.number}`} />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 26 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px", display: "flex", flexDirection: "column", gap: 26 }}>
         <section aria-live="polite" style={{ display: "flex", alignItems: "stretch", borderRadius: 24, background: C.white, overflow: "hidden", flexShrink: 0 }}>
           <div style={{ flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", gap: 2, padding: "16px 12px 16px 18px" }}>
             <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: C.pebble }}>Was</span>

@@ -183,7 +183,7 @@ export default function PickupDetailsPage() {
   return (
     <Screen>
       <StepHeader title="Pickup details" step={4} backHref="/order/review" backLabel="Back to review" />
-      <main ref={mainRef} className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 16px 16px", display: "flex", flexDirection: "column", gap: 26 }}>
+      <main ref={mainRef} className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 12px 16px", display: "flex", flexDirection: "column", gap: 26 }}>
         {failed && <AlertBox title="Couldn't place your order">Check your connection and try again. Your clothes and pickup slot stay saved.</AlertBox>}
         {errCount > 0 && (
           <AlertBox title={errCount === 1 ? "1 detail needs a fix" : `${errCount} details need a fix`}>
@@ -213,7 +213,7 @@ export default function PickupDetailsPage() {
           <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <SectionTitle>Your details</SectionTitle>
             <TextField label="Full name" value={checkout.name} onChange={(v) => setCheckout({ name: v })} placeholder="e.g. Ayesha Khan" autoComplete="name" error={errors.name} />
-            <PhoneField value={checkout.phone} onChange={(v) => setCheckout({ phone: typePhone(v) })} error={errors.phone} help="We'll call or message this number to confirm your pickup." />
+            <PhoneField value={checkout.phone} onChange={(v) => setCheckout({ phone: typePhone(v) })} error={errors.phone} note="We'll call this number to confirm pickup" />
             {!user && (
               <TextField
                 label="Email"
@@ -225,7 +225,6 @@ export default function PickupDetailsPage() {
                 onChange={(v) => setCheckout({ email: v })}
                 placeholder="e.g. ayesha@gmail.com"
                 error={errors.email}
-                help="For your order receipt. After ordering, you can save your details with it."
               />
             )}
           </section>

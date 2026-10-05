@@ -122,7 +122,7 @@ export function AddressForm({ session, id }: { session: Session; id: string | "n
   return (
     <Screen>
       <TopBar title={id === "new" ? "Add address" : "Edit address"} backHref={back} backLabel="Back" />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 16px 16px", display: "flex", flexDirection: "column", gap: 22 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 12px 16px", display: "flex", flexDirection: "column", gap: 22 }}>
         <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h2 style={{ margin: 0, padding: "0 4px", fontSize: 13, fontWeight: 800 }}>Save as</h2>
           <div role="radiogroup" aria-label="Save as" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>

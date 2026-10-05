@@ -50,7 +50,7 @@ export function StatePage({ art, plain, accent, text, extra, actions, topSpace =
         <p style={{ margin: 0, maxWidth: 300, fontSize: 15.5, lineHeight: 1.45, fontWeight: 500, color: "#55534E" }}>{text}</p>
         {extra}
       </main>
-      {actions && <div style={{ padding: "8px 16px max(16px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>{actions}</div>}
+      {actions && <div style={{ padding: "8px 12px max(16px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>{actions}</div>}
     </Screen>
   );
 }

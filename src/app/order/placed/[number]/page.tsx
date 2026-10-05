@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { use, useMemo, useState } from "react";
+import { use, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { GoogleLogo, Icon } from "@/components/icons";
 import { TagCard } from "@/components/tag-card";
 import { CodeInput, ResendChip, useCountdown, type CodeState } from "@/components/code-input";
 import { Bottom, Btn, C, Em, FieldError, LoadingScreen, Screen, Sheet, shadowInk } from "@/components/ui";
 import { useCatalog, useOrder, useSession } from "@/lib/data";
-import { emailValid, orderNo, pcs, rs, waLink } from "@/lib/format";
+import { emailValid } from "@/lib/format";
 import { toast, useStore } from "@/lib/store";
-import { sendLoginCode, sentAt, signInWithGoogle, verifyLoginCode } from "@/lib/auth";
 import { setReminder } from "@/lib/push";
+import { sendLoginCode, sentAt, signInWithGoogle, verifyLoginCode } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import type { Order } from "@/lib/types";
 import { NotFoundView } from "@/components/states";
@@ -22,20 +22,14 @@ export default function PickupScheduledPage({ params }: { params: Promise<{ numb
   const { catalog } = useCatalog();
   const session = useSession();
   const order = useOrder(n);
-  const qc = useQueryClient();
-  const tokens = useStore((s) => s.guestTokens);
   const dismissed = useStore((s) => s.dismissedSave);
   const dismissSave = useStore((s) => s.dismissSave);
-  const [justSaved, setJustSaved] = useState<string | null>(null);
+  const tokens = useStore((s) => s.guestTokens);
+  const qc = useQueryClient();
   const [remBusy, setRemBusy] = useState(false);
+  const [justSaved, setJustSaved] = useState<string | null>(null);
 
   const o = order.data;
-  const summary = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const i of o?.items ?? []) m.set(i.service_name, (m.get(i.service_name) ?? 0) + i.qty);
-    return [...m.entries()];
-  }, [o]);
-
   if (order.isLoading || !catalog || session === undefined) return <LoadingScreen label="Loading your order" />;
   if (!o) return <NotFoundView />;
 
@@ -54,8 +48,21 @@ export default function PickupScheduledPage({ params }: { params: Promise<{ numb
 
   return (
     <Screen>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "6px 16px 16px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "6px 12px 16px", display: "flex", flexDirection: "column", gap: 14 }}>
         <TagCard order={o} colour={mainService?.colour ?? C.sky} changeHref={`/orders/${o.number}/change-pickup`} returnWindow={catalog.settings.return_window} />
+
+        {o.can_change && (
+          <button
+            type="button"
+            aria-pressed={o.reminder_on}
+            onClick={toggleReminder}
+            disabled={remBusy}
+            style={{ alignSelf: "center", height: 40, marginTop: -8, padding: "0 14px", borderRadius: 999, border: 0, background: o.reminder_on ? C.peach : "transparent", color: o.reminder_on ? C.ink : C.graphite, display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, cursor: "pointer", transition: "background-color 0.2s ease" }}
+          >
+            <Icon name="remind" size={16} stroke={2} />
+            {remBusy ? "One moment…" : o.reminder_on ? "Reminder on · 1 hour before" : "Remind me 1 hour before"}
+          </button>
+        )}
 
         {justSaved && (
           <section role="status" style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 24, background: C.mint }}>
@@ -72,55 +79,14 @@ export default function PickupScheduledPage({ params }: { params: Promise<{ numb
         )}
 
         {showSave && <SaveDetails order={o} googleOn={catalog.settings.google_login_enabled} onSaved={setJustSaved} onDismiss={() => dismissSave(o.number)} />}
-
-        <Link href={`/orders/${o.number}`} style={{ display: "flex", flexDirection: "column", gap: 12, padding: 16, borderRadius: 24, background: C.white, color: C.ink, textDecoration: "none" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 14, background: C.lemon, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Icon name="receipt" size={22} />
-            </span>
-            <span style={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 1 }}>
-              <span style={{ fontSize: 16, fontWeight: 800 }}>Order details</span>
-              <span style={{ fontSize: 13, fontWeight: 600, color: C.graphite }}>
-                {pcs(o.item_count)} · {rs(o.final_total ?? o.est_total)} {o.final_total == null ? "estimated" : ""}
-              </span>
-            </span>
-            <Icon name="open" size={18} stroke={2.2} />
-          </span>
-          <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {summary.map(([name, q]) => (
-              <span key={name} style={{ height: 28, padding: "0 12px", borderRadius: 999, background: C.soap, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 800 }}>
-                {name} · {q}
-              </span>
-            ))}
-          </span>
-        </Link>
-
-        <div style={{ display: "grid", gridTemplateColumns: "148px minmax(0, 1fr)", gap: 10 }}>
-          <button
-            type="button"
-            aria-pressed={o.reminder_on}
-            onClick={toggleReminder}
-            disabled={remBusy || !o.can_change}
-            style={{ height: 56, boxSizing: "border-box", borderRadius: 999, border: `1.5px solid ${o.reminder_on ? C.peach : "rgba(20, 20, 20, 0.25)"}`, background: o.reminder_on ? C.peach : "transparent", color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, cursor: "pointer", transition: "background-color 0.2s ease", opacity: o.can_change ? 1 : 0.5 }}
-          >
-            <Icon name="remind" size={18} stroke={2} />
-            <span>{remBusy ? "…" : o.reminder_on ? "Reminder on" : "Remind me"}</span>
-          </button>
-          <a
-            href={waLink(catalog.settings.whatsapp_number, `Hi LaunderMate, about my order ${orderNo(o.number)}`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp (opens WhatsApp)"
-            style={{ height: 56, borderRadius: 999, background: C.mint, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, textDecoration: "none" }}
-          >
-            <Icon name="whatsapp" size={18} stroke={1.8} />
-            <span>WhatsApp</span>
-          </a>
-        </div>
       </main>
-      <Bottom>
+      <Bottom style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
         <Link href="/" style={{ height: 56, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, fontWeight: 800, textDecoration: "none", boxShadow: shadowInk }}>
-          Done
+          Back to home
+        </Link>
+        <Link href={`/orders/${o.number}`} style={{ height: 56, boxSizing: "border-box", borderRadius: 999, border: `1.5px solid ${C.ink}`, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 800, textDecoration: "none" }}>
+          <Icon name="receipt" size={18} />
+          View order
         </Link>
       </Bottom>
     </Screen>
@@ -187,22 +153,19 @@ function SaveDetails({ order, googleOn, onSaved, onDismiss }: { order: Order; go
   }
 
   return (
-    <section aria-labelledby="lm-save-h" style={{ display: "flex", flexDirection: "column", gap: 14, padding: 20, borderRadius: 28, background: C.lilac }}>
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-        <span style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 16, background: C.white, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon name="profile" size={26} stroke={1.7} fill={[C.lemon, "M15.5 8.5 a3.5 3.5 0 1 1 -7 0 a3.5 3.5 0 1 1 7 0 Z M5 20 Q5.5 14.5 12 14.5 Q18.5 14.5 19 20 Z"]} />
+    <section aria-labelledby="lm-save-h" style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 12, padding: 16, borderRadius: 28, background: C.white }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <span style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 16, background: C.soap, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Icon name="profile" size={24} stroke={1.8} fill={[C.lilac, "M15.5 8.5 a3.5 3.5 0 1 1 -7 0 a3.5 3.5 0 1 1 7 0 Z M5 20 Q5.5 14.5 12 14.5 Q18.5 14.5 19 20 Z"]} />
         </span>
-        <span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <h2 id="lm-save-h" style={{ margin: 0, fontSize: 21, lineHeight: 1.12, fontWeight: 800, letterSpacing: "-0.02em" }}>
-            Save your details
-            <br />
-            <Em size={25}>for next time</Em>
-          </h2>
-          <span style={{ fontSize: 14, lineHeight: 1.4, fontWeight: 600, color: "#3F3D39" }}>We&apos;ll fill in your name, phone and address next time, and you can see your orders on any phone.</span>
-        </span>
+        <h2 id="lm-save-h" style={{ margin: 0, fontSize: 21, lineHeight: 1.12, fontWeight: 800, letterSpacing: "-0.02em" }}>
+          Save your details
+          <br />
+          <Em size={25}>for next time</Em>
+        </h2>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <div className={editing ? "lm-field" : undefined} style={{ display: "flex", alignItems: "center", gap: 10, height: 56, boxSizing: "border-box", padding: "0 8px 0 16px", borderRadius: 18, background: C.white, border: error ? `2px solid ${C.danger}` : "2px solid transparent" }}>
+        <div className={editing ? "lm-field" : undefined} style={{ display: "flex", alignItems: "center", gap: 10, height: 58, boxSizing: "border-box", padding: "0 8px 0 16px", borderRadius: 18, background: C.soap, border: error ? `2px solid ${C.danger}` : "2px solid transparent" }}>
           <Icon name="mail" size={20} />
           {editing ? (
             <input
@@ -218,7 +181,7 @@ function SaveDetails({ order, googleOn, onSaved, onDismiss }: { order: Order; go
           ) : (
             <>
               <span style={{ flexGrow: 1, minWidth: 0, fontSize: 16, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{email}</span>
-              <button type="button" onClick={() => setEditing(true)} style={{ height: 40, padding: "0 12px", borderRadius: 999, background: C.soap, color: C.ink, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 800, border: 0, cursor: "pointer" }}>
+              <button type="button" onClick={() => setEditing(true)} style={{ height: 40, padding: "0 14px", borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 800, border: 0, cursor: "pointer" }}>
                 Change
               </button>
             </>
@@ -226,21 +189,22 @@ function SaveDetails({ order, googleOn, onSaved, onDismiss }: { order: Order; go
         </div>
         {error && <FieldError>{error}</FieldError>}
       </div>
-      <Btn onClick={send} loading={sending} style={{ height: 56, fontSize: 16 }}>
+      <Btn onClick={send} loading={sending} style={{ height: 56, fontSize: 16, boxShadow: "none" }}>
         Send me a code
+        {!sending && <Icon name="next" size={18} stroke={2.4} />}
       </Btn>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         {googleOn && (
           <button
             type="button"
             onClick={() => signInWithGoogle(`/order/placed/${order.number}`)}
-            style={{ flexGrow: 1, height: 52, boxSizing: "border-box", borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15, fontWeight: 800, border: 0, cursor: "pointer" }}
+            style={{ flexGrow: 1, height: 52, boxSizing: "border-box", borderRadius: 999, background: C.soap, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 15, fontWeight: 800, border: 0, cursor: "pointer" }}
           >
             <GoogleLogo />
-            Use Google instead
+            Continue with Google
           </button>
         )}
-        <button type="button" onClick={onDismiss} style={{ height: 52, padding: "0 14px", display: "flex", alignItems: "center", color: C.ink, fontSize: 15, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3, background: "none", border: 0, cursor: "pointer", marginLeft: googleOn ? 0 : "auto", marginRight: googleOn ? 0 : "auto" }}>
+        <button type="button" onClick={onDismiss} style={{ height: 52, padding: "0 14px", display: "flex", alignItems: "center", color: C.graphite, fontSize: 15, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3, background: "none", border: 0, cursor: "pointer", marginLeft: googleOn ? 0 : "auto", marginRight: googleOn ? 0 : "auto" }}>
           Not now
         </button>
       </div>

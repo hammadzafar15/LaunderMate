@@ -26,7 +26,9 @@ function recolour(map: MlMap) {
     const id = l.id;
     if (l.type === "background") set(id, "background-color", "#EAE6DE");
     else if (id === "water") set(id, "fill-color", "#C7E6FD");
-    else if (id.startsWith("waterway")) l.type === "line" && set(id, "line-color", "#C7E6FD");
+    else if (id.startsWith("waterway")) {
+      if (l.type === "line") set(id, "line-color", "#C7E6FD");
+    }
     else if (id === "park" || id.startsWith("landcover_wood")) set(id, "fill-color", "#CBEBD0");
     else if (id === "landuse_residential") set(id, "fill-color", "#E6E2DA");
     else if (id === "building") set(id, "fill-color", "#F5F3EF");
@@ -84,7 +86,9 @@ export function OsmLayer({ initial, target, areas, showAreas, onIdle, onLabel, o
   const mapRef = useRef<MlMap | null>(null);
   const lastKey = useRef("");
   const cb = useRef({ onIdle, onLabel, onLabelLoading, onFail });
-  cb.current = { onIdle, onLabel, onLabelLoading, onFail };
+  useEffect(() => {
+    cb.current = { onIdle, onLabel, onLabelLoading, onFail };
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -111,9 +115,17 @@ export function OsmLayer({ initial, target, areas, showAreas, onIdle, onLabel, o
       }, 350);
     };
 
+    reverse(initial);
+    // If the map hasn't drawn after 12 s (blocked network, old phone), show the illustrated map instead.
+    let ready = false;
+    const failTimer = setTimeout(() => {
+      if (!ready) cb.current.onFail();
+    }, 12000);
+
     (async () => {
       try {
         const maplibregl = await import("maplibre-gl");
+        maplibregl.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
         if (cancelled || !box.current) return;
         const m = new maplibregl.Map({
           container: box.current,
@@ -128,6 +140,9 @@ export function OsmLayer({ initial, target, areas, showAreas, onIdle, onLabel, o
         m.touchZoomRotate.disableRotation();
         mapRef.current = m;
         m.on("style.load", () => recolour(m));
+        m.on("load", () => {
+          ready = true;
+        });
         m.on("moveend", () => {
           const c = m.getCenter();
           cb.current.onIdle({ lat: c.lat, lng: c.lng });
@@ -137,7 +152,6 @@ export function OsmLayer({ initial, target, areas, showAreas, onIdle, onLabel, o
           // Style or tile server unreachable: fall back to the illustrated map.
           if (!m.isStyleLoaded() && String(e.error?.message ?? "").length) cb.current.onFail();
         });
-        reverse(initial);
       } catch {
         cb.current.onFail();
       }
@@ -146,6 +160,8 @@ export function OsmLayer({ initial, target, areas, showAreas, onIdle, onLabel, o
     return () => {
       cancelled = true;
       clearTimeout(timer);
+      clearTimeout(failTimer);
+      lastKey.current = "";
       map?.remove();
       mapRef.current = null;
     };
@@ -181,7 +197,7 @@ export function OsmLayer({ initial, target, areas, showAreas, onIdle, onLabel, o
         href="https://www.openstreetmap.org/copyright"
         target="_blank"
         rel="noopener noreferrer"
-        style={{ position: "absolute", right: 16, top: 76, zIndex: 4, padding: "3px 8px", borderRadius: 999, background: "rgba(255,255,255,0.85)", color: C.pebble, fontSize: 10.5, fontWeight: 700, textDecoration: "none" }}
+        style={{ position: "absolute", right: 12, top: 76, zIndex: 4, padding: "3px 8px", borderRadius: 999, background: "rgba(255,255,255,0.85)", color: C.pebble, fontSize: 10.5, fontWeight: 700, textDecoration: "none" }}
       >
         © OpenStreetMap · OpenFreeMap
       </a>

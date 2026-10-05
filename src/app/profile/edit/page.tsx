@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Session } from "@supabase/supabase-js";
 import { RequireLogin } from "@/components/auth-guard";
+import { DeleteAccount } from "@/components/delete-account";
 import { Bottom, C, Help, Label, LoadingScreen, PhoneField, Screen, TextField, TopBar, VerifiedBadge, shadowInk } from "@/components/ui";
 import { useProfile } from "@/lib/data";
 import { localPhone, phoneValid, typePhone } from "@/lib/format";
@@ -63,7 +64,7 @@ function EditProfile({ session }: { session: Session }) {
   return (
     <Screen>
       <TopBar title="Edit profile" backHref={back} />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "24px 16px 16px", display: "flex", flexDirection: "column", gap: 22 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "24px 12px 16px", display: "flex", flexDirection: "column", gap: 22 }}>
         <div aria-hidden="true" style={{ position: "relative", alignSelf: "center", width: 104, height: 104, flexShrink: 0 }}>
           <span style={{ position: "absolute", inset: 0, borderRadius: 52, background: C.sky, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
@@ -89,6 +90,7 @@ function EditProfile({ session }: { session: Session }) {
           </Help>
         </div>
         <PhoneField label="Contact number" value={phone} onChange={(v) => setPhone(typePhone(v))} error={errors.phone} help="Our rider calls this number about pickups." />
+        <DeleteAccount userId={session.user.id} style={{ marginTop: "auto" }} />
       </main>
       <Bottom>
         <button type="button" onClick={save} disabled={saving} style={{ width: "100%", height: 60, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 800, border: 0, cursor: "pointer", boxShadow: shadowInk }}>

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <Screen>
       <TopBar title="Privacy policy" backHref="/profile" />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 12px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
         <section style={{ display: "flex", flexDirection: "column", gap: 6, padding: "18px 20px", borderRadius: 24, background: C.lilac }}>
           <span style={{ fontSize: 26, lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.03em" }}>
             The <Em size={31}>short</Em> version
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           </p>
         </Block>
         <Block tile={C.lilac} icon="shield" title="Your choices">
-          <p style={p}>You can edit your details in Profile anytime, or delete your account from Profile → Delete account. Ask us for a copy of your data, or to be removed from our customer list, at any time.</p>
+          <p style={p}>You can edit your details in Profile anytime, or delete your account from Profile → Edit → Delete account. Ask us for a copy of your data, or to be removed from our customer list, at any time.</p>
         </Block>
         <Block tile={C.sky} icon="chat" title="Questions?">
           <p style={p}>

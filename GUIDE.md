@@ -11,7 +11,7 @@ This guide explains the app, the services behind it, and how to run the business
 - **A web app** (works on any phone, and installs like an app). Customers pick services, add clothes, choose a pickup time and place the order. They pay cash on delivery.
 - **Your back office is Supabase** (supabase.com, project **LaunderMate**, Mumbai). Orders, prices, time slots, settings and your customer list all live there. You edit them in the **Table Editor**, like a spreadsheet. The app updates instantly, with no redeploy.
 - **Emails go through Resend**: login codes, order receipts, and your new-order alerts.
-- **Maps use Google Maps**: pickup pin, area search, and the "you're outside our area" check.
+- **Maps use free OpenStreetMap** (MapLibre map + OpenFreeMap tiles, Photon search, no card or key): pickup pin, area search, address lookup and the "you're outside our area" check. If you later add a Google Maps key, the app switches to Google Maps automatically.
 - **Reminders**: customers can tap **Remind me** to get a phone notification 1 hour before pickup.
 
 ### How a customer uses it
@@ -112,7 +112,7 @@ All free tiers. Supabase Free (it pauses a project after a period with no activi
 | **Resend API key** | ✅ Saved as Edge Function secret |
 | **alert_email** in app_settings | ✅ lacelatay@gmail.com (test alert sent) |
 | **Domain** (for customer emails and login codes at scale) | ⏳ When you buy it |
-| **Google Maps key** | ⏳ You create it (see below) |
+| Map | ✅ Free OpenStreetMap live. Google Maps key optional (needs billing). |
 | **Continue with Google** | ⏳ Optional, later |
 | Deploy to Vercel | ✅ Live at https://laundermate.vercel.app |
 
@@ -127,14 +127,14 @@ All free tiers. Supabase Free (it pauses a project after a period with no activi
 3. Supabase → **Authentication → Emails → SMTP Settings** → enable custom SMTP: host `smtp.resend.com`, port `465`, user `resend`, password = your Resend API key, sender `no-reply@yourdomain.com`, name `LaunderMate`. Until you do this, login codes use Supabase's built-in sender, which only allows a few emails per hour (fine for testing, not for real customers).
 4. In Vercel, add the domain to the project, then add `https://yourdomain.com/**` to Supabase → Authentication → URL Configuration → Redirect URLs.
 
-### Google Maps key
+### Google Maps key (optional, needs billing)
 1. console.cloud.google.com → create a project ("LaunderMate") → enable billing.
 2. **APIs & Services → Library**: enable **Maps JavaScript API**, **Places API (New)** and **Geocoding API**.
 3. **Credentials → Create credentials → API key**. Restrict it: *Application restrictions* = Websites (`http://localhost:3000/*`, your Vercel URL, your domain); *API restrictions* = the 3 APIs above.
 4. **Billing → Budgets & alerts**: set a small monthly budget alert.
 5. Paste the key after `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=` in `.env.local`, and in Vercel → Settings → Environment Variables, then redeploy.
 
-Without the key, the map screen shows the illustrated map: customers can still use their phone's location or type the address. Orders never get blocked.
+Without a Google key the app uses the free OpenStreetMap map (MapLibre + OpenFreeMap + Photon). If that can't load, it falls back to the illustrated map, and customers can still use their location or type the address. Orders never get blocked.
 
 ### Continue with Google (optional)
 1. Same Google Cloud project → **APIs & Services → OAuth consent screen** (External, app name LaunderMate, your email, privacy policy URL `https://yourdomain/privacy`).
@@ -154,7 +154,7 @@ Without the key, the map screen shows the illustrated map: customers can still u
 ### Stack
 - **Next.js 16** (App Router, TypeScript), all screens client-rendered, styles copied from the design's exact values (inline styles + tokens in `src/app/globals.css`). Fonts: Urbanist + Instrument Serif (`next/font`).
 - **Supabase**: Postgres + RLS, Auth (email OTP, Google), Edge Functions (Deno), pg_cron, pg_net, Vault.
-- **Resend** (email API), **Google Maps** (`@vis.gl/react-google-maps`: Maps JS, Places Autocomplete (New), Geocoding), **Web Push** (VAPID, `web-push` in the Edge Function).
+- **Resend** (email API), maps: **OpenStreetMap** by default (`src/components/osm-map.tsx`: MapLibre GL + OpenFreeMap tiles, Photon search/reverse geocoding; worker files copied to `public/maplibre` by `scripts/copy-maplibre-worker.js` before dev/build) or **Google Maps** when `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is set (`@vis.gl/react-google-maps`), **Web Push** (VAPID, `web-push` in the Edge Function).
 - State: Zustand (`src/lib/store.ts`, saved in localStorage: basket, checkout details, guest order tokens), TanStack Query for server data.
 
 ### Code map

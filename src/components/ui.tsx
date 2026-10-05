@@ -53,7 +53,7 @@ export function Main({ children, style }: { children: ReactNode; style?: CSSProp
   return (
     <main
       className="lm-scroll"
-      style={{ flexGrow: 1, minHeight: 0, padding: "16px 16px 16px", display: "flex", flexDirection: "column", ...style }}
+      style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px 16px", display: "flex", flexDirection: "column", ...style }}
     >
       {children}
     </main>
@@ -62,7 +62,7 @@ export function Main({ children, style }: { children: ReactNode; style?: CSSProp
 
 export function Bottom({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return (
-    <div style={{ padding: "8px 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0, ...style }}>{children}</div>
+    <div style={{ padding: "8px 12px max(16px, env(safe-area-inset-bottom))", flexShrink: 0, ...style }}>{children}</div>
   );
 }
 
@@ -108,7 +108,7 @@ export function StepHeader({ title, step, backHref, backLabel, children, padding
   paddingBottom?: number;
 }) {
   return (
-    <header style={{ display: "flex", flexDirection: "column", gap: 14, padding: `14px 16px ${paddingBottom}px`, flexShrink: 0 }}>
+    <header style={{ display: "flex", flexDirection: "column", gap: 14, padding: `14px 12px ${paddingBottom}px`, flexShrink: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <BackButton href={backHref} label={backLabel} />
         <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>{title}</h1>
@@ -133,7 +133,7 @@ export function TopBar({ title, sub, backHref, backLabel, right }: {
   right?: ReactNode;
 }) {
   return (
-    <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px 4px", flexShrink: 0 }}>
+    <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 12px 4px", flexShrink: 0 }}>
       <BackButton href={backHref} label={backLabel} />
       <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
         <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>{title}</h1>
@@ -147,7 +147,7 @@ export function TopBar({ title, sub, backHref, backLabel, right }: {
 /** Big tab-page title: "My orders" with an italic accent word. */
 export function PageTitle({ plain, accent, after, style }: { plain?: string; accent: string; after?: string; style?: CSSProperties }) {
   return (
-    <header style={{ padding: "26px 16px 8px", flexShrink: 0, ...style }}>
+    <header style={{ padding: "26px 12px 8px", flexShrink: 0, ...style }}>
       <h1 style={{ margin: 0, fontSize: 34, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em" }}>
         {plain ? plain + " " : ""}
         <Em size={40}>{accent}</Em>
@@ -368,14 +368,6 @@ export function Overline({ children, style }: { children: ReactNode; style?: CSS
   );
 }
 
-export function ServiceChip({ colour, children, style }: { colour: string; children: ReactNode; style?: CSSProperties }) {
-  return (
-    <span style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: 6, height: 26, padding: "0 10px", borderRadius: 999, background: colour, fontSize: 12, fontWeight: 800, ...style }}>
-      {children}
-    </span>
-  );
-}
-
 /** Notched dashed tear line used in totals and the tag. */
 export function TearLine({ bg = C.soap, inset = 20 }: { bg?: string; inset?: number }) {
   return (
@@ -397,10 +389,11 @@ export function Row({ label, value, strong }: { label: ReactNode; value: ReactNo
 }
 
 // ---------- Fields ----------
-export function Label({ htmlFor, children, optional, id }: { htmlFor?: string; children: ReactNode; optional?: boolean; id?: string }) {
+export function Label({ htmlFor, children, optional, note, id }: { htmlFor?: string; children: ReactNode; optional?: boolean; note?: ReactNode; id?: string }) {
   return (
     <label htmlFor={htmlFor} id={id} style={{ padding: "0 4px", fontSize: 13, fontWeight: 800 }}>
       {children} {optional && <span style={{ fontWeight: 600, color: C.pebble }}>(optional)</span>}
+      {note && <span style={{ fontWeight: 600, color: C.pebble }}>({note})</span>}
     </label>
   );
 }
@@ -475,8 +468,10 @@ export function TextField({ label, value, onChange, placeholder, error, help, op
   );
 }
 
-export function PhoneField({ label = "Phone number", value, onChange, error, help, readOnly }: {
+export function PhoneField({ label = "Phone number", note, value, onChange, error, help, readOnly }: {
   label?: string;
+  /** Short grey hint shown in brackets after the label. */
+  note?: ReactNode;
   value: string;
   onChange: (v: string) => void;
   error?: string | null;
@@ -486,7 +481,9 @@ export function PhoneField({ label = "Phone number", value, onChange, error, hel
   const id = useId();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id} note={note}>
+        {label}
+      </Label>
       <span className="lm-field" style={{ ...fieldBox(!!error), display: "flex", alignItems: "center", gap: 4, padding: "0 6px" }}>
         <span style={{ height: 40, padding: "0 12px", borderRadius: 13, background: C.soap, display: "flex", alignItems: "center", fontSize: 15, fontWeight: 800 }}>+92</span>
         <input
@@ -614,7 +611,7 @@ export function NavDock({ active }: { active: "home" | "orders" | "chat" | "prof
 
 export function DockArea({ active, children }: { active: "home" | "orders" | "chat" | "profile"; children?: ReactNode }) {
   return (
-    <div style={{ padding: "0 16px max(16px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 10, flexShrink: 0 }}>
+    <div style={{ padding: "0 12px max(16px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 10, flexShrink: 0 }}>
       {children}
       <NavDock active={active} />
     </div>
@@ -697,7 +694,7 @@ export function Sheet({ open, onClose, children, label, bg = C.soap, gap = 18 }:
           maxHeight: "92%",
           borderRadius: "32px 32px 0 0",
           background: bg,
-          padding: bg === C.white ? "12px 20px max(20px, env(safe-area-inset-bottom))" : "10px 16px max(16px, env(safe-area-inset-bottom))",
+          padding: bg === C.white ? "12px 20px max(20px, env(safe-area-inset-bottom))" : "10px 12px max(16px, env(safe-area-inset-bottom))",
           boxShadow: "0 -18px 40px -24px rgba(20, 20, 20, 0.4)",
           display: "flex",
           flexDirection: "column",
@@ -757,7 +754,7 @@ export function Skeleton({ h, r = 20, style }: { h: number; r?: number; style?: 
 export function LoadingScreen({ label = "Loading" }: { label?: string }) {
   return (
     <Screen>
-      <div role="status" aria-label={label} style={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: 14, padding: "26px 16px" }}>
+      <div role="status" aria-label={label} style={{ flexGrow: 1, display: "flex", flexDirection: "column", gap: 14, padding: "26px 12px" }}>
         <Skeleton h={40} r={14} style={{ width: "55%" }} />
         <Skeleton h={150} r={28} />
         <Skeleton h={90} r={24} />

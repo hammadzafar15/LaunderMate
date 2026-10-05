@@ -61,7 +61,7 @@ function ChangeEmail({ session }: { session: Session }) {
   return (
     <Screen>
       <TopBar title="Change email" backHref="/profile/edit" />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "24px 16px 16px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "24px 12px 16px", display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px 12px 12px", borderRadius: 22, background: C.white }}>
           <span style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 14, background: "#ECEAE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icon name="mail" size={22} />

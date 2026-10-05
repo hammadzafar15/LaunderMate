@@ -168,7 +168,7 @@ function Picker({ areas, engine }: { areas: Area[]; engine: "google" | "osm" }) 
       )}
 
       {/* Top bar */}
-      <div style={{ position: "absolute", left: 16, right: 16, top: 16, display: "flex", gap: 8, zIndex: 5 }}>
+      <div style={{ position: "absolute", left: 12, right: 12, top: 16, display: "flex", gap: 8, zIndex: 5 }}>
         <button type="button" aria-label="Back" onClick={goBack} style={{ ...floatBtn, width: 52, height: 52, flexShrink: 0, borderRadius: 26 }}>
           <Icon name="back" size={22} stroke={2.2} />
         </button>
@@ -199,7 +199,7 @@ function Picker({ areas, engine }: { areas: Area[]; engine: "google" | "osm" }) 
       </div>
 
       {mode === "pick" && (
-        <button type="button" aria-label="Go to my location" onClick={locate} disabled={locating} style={{ ...floatBtn, position: "absolute", right: 16, bottom: 300, width: 52, height: 52, borderRadius: 26, zIndex: 5 }}>
+        <button type="button" aria-label="Go to my location" onClick={locate} disabled={locating} style={{ ...floatBtn, position: "absolute", right: 12, bottom: 300, width: 52, height: 52, borderRadius: 26, zIndex: 5 }}>
           {locating ? (
             <span aria-hidden="true" style={{ width: 18, height: 18, boxSizing: "border-box", borderRadius: 9, border: "2.4px solid #DEDBD4", borderTopColor: C.ink, animation: "lmSpin 0.8s linear infinite" }} />
           ) : (

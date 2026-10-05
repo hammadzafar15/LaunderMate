@@ -54,10 +54,10 @@ export function CodeScreen({ email, backHref, onVerify, onResend, onChangeEmail,
 
   return (
     <Screen>
-      <header style={{ display: "flex", alignItems: "center", padding: "14px 16px 4px", flexShrink: 0 }}>
+      <header style={{ display: "flex", alignItems: "center", padding: "14px 12px 4px", flexShrink: 0 }}>
         <BackButton href={backHref} />
       </header>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "26px 16px 16px", display: "flex", flexDirection: "column", gap: 22 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "26px 12px 16px", display: "flex", flexDirection: "column", gap: 22 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <h1 style={{ margin: 0, fontSize: 38, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.04em" }}>
             Check your <Em size={46}>email</Em>
@@ -114,7 +114,7 @@ export function CodeScreen({ email, backHref, onVerify, onResend, onChangeEmail,
           </div>
         )}
       </main>
-      <div style={{ padding: "8px 16px max(16px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 4, flexShrink: 0 }}>
+      <div style={{ padding: "8px 12px max(16px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 4, flexShrink: 0 }}>
         {expired ? (
           <>
             <button type="button" onClick={resend} disabled={sending} style={ink}>

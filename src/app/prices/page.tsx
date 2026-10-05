@@ -32,7 +32,7 @@ export default function PricesPage() {
   return (
     <Screen>
       <TopBar title="Prices & terms" backHref="/profile" />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 16px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "18px 12px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
         <div role="group" aria-label="Service" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
           {catalog.services.map((x) => {
             const on = x.id === svc.id;

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { use, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@/components/icons";
-import { ItemsCard, TotalsCard } from "@/components/order-parts";
+import { OrderSummaryCard } from "@/components/order-parts";
 import { labelIcon, labelTile } from "@/components/pickers";
 import { C, CardHead, Em, LoadingScreen, PillLink, Screen, Sheet, StatusPill, StatusTracker, TopBar, shadowInk } from "@/components/ui";
 import { NotFoundView } from "@/components/states";
@@ -37,7 +37,6 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ number:
   const cancelled = o.status === "cancelled";
   const colourOf = (sid: string | null) => catalog.service(sid ?? "")?.colour ?? C.sky;
   const groups = groupItems(o, colourOf);
-  const clothes = o.items.reduce((a, i) => a + i.line_total, 0);
 
   async function cancel() {
     setCancelling(true);
@@ -48,12 +47,24 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ number:
     toast("Order cancelled. Nothing to pay.");
     qc.invalidateQueries({ queryKey: ["orders"] });
     qc.invalidateQueries({ queryKey: ["slots"] });
+    router.replace("/orders");
   }
 
   return (
     <Screen>
-      <TopBar title={orderNo(o.number)} sub={`Placed ${whenLabel(o.created_at)}`} backHref="/orders" backLabel="Back to orders" />
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
+      <TopBar title={orderNo(o.number)} sub={`Placed ${whenLabel(o.created_at)}`} backHref="/orders" backLabel="Back to orders"
+        right={
+          o.can_change ? (
+            <button type="button" onClick={() => setSheet(true)} style={{ height: 44, display: "flex", alignItems: "center", background: "none", border: 0, padding: 0, cursor: "pointer" }}>
+              <span style={{ height: 34, padding: "0 12px", borderRadius: 999, background: C.dangerBg, color: C.danger, display: "flex", alignItems: "center", gap: 5, fontSize: 14, fontWeight: 800 }}>
+                <Icon name="close" size={14} stroke={2.6} />
+                Cancel order
+              </span>
+            </button>
+          ) : undefined
+        }
+      />
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px", display: "flex", flexDirection: "column", gap: 14 }}>
         {cancelled ? (
           <section aria-label="Order status" style={{ display: "flex", alignItems: "center", gap: 14, padding: 18, borderRadius: 24, background: C.white }}>
             <span style={{ width: 52, height: 52, flexShrink: 0, borderRadius: 18, background: "#ECEAE4", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -87,13 +98,13 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ number:
           </div>
         </section>
 
-        <ItemsCard
+        <OrderSummaryCard
           title="Items"
           pieces={o.item_count}
           groups={groups}
-          footer={
+          extra={
             o.instructions ? (
-              <div style={{ display: "flex", gap: 10, marginTop: 16, padding: "12px 14px", borderRadius: 16, background: C.soap }}>
+              <div style={{ display: "flex", gap: 10, padding: "12px 14px", borderRadius: 16, background: C.soap }}>
                 <Icon name="edit" size={18} style={{ marginTop: 1 }} />
                 <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", color: C.pebble }}>Instructions</span>
@@ -102,35 +113,21 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ number:
               </div>
             ) : undefined
           }
+          fee={o.delivery_fee}
+          {...(cancelled
+            ? { totalLabel: "To pay", struck: o.est_total, total: 0, note: <>This order was cancelled, so there&apos;s nothing to pay.</> }
+            : o.final_total != null
+              ? {
+                  totalLabel: o.status === "delivered" ? "Paid" : "Total to pay",
+                  struck: o.final_total !== o.est_total ? o.est_total : undefined,
+                  total: o.final_total,
+                  note: o.status === "delivered" ? "Paid in cash on delivery." : "Confirmed after checking your clothes. Pay the rider in cash when your clothes come back.",
+                }
+              : { total: o.est_total, note: "Final amount confirmed after we check your clothes at pickup." })}
         />
-
-        {cancelled ? (
-          <TotalsCard pieces={o.item_count} clothes={clothes} fee={o.delivery_fee} totalLabel="To pay" struck={o.est_total} total={0} note={<span style={{ fontSize: 13, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>This order was cancelled, so there&apos;s nothing to pay.</span>} />
-        ) : o.final_total != null ? (
-          <TotalsCard
-            pieces={o.item_count}
-            clothes={clothes}
-            fee={o.delivery_fee}
-            totalLabel={o.status === "delivered" ? "Paid" : "Total to pay"}
-            struck={o.final_total !== o.est_total ? o.est_total : undefined}
-            total={o.final_total}
-            note={<span style={{ fontSize: 13, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>{o.status === "delivered" ? "Paid in cash on delivery." : "Confirmed after checking your clothes. Pay the rider in cash when your clothes come back."}</span>}
-          />
-        ) : (
-          <TotalsCard pieces={o.item_count} clothes={clothes} fee={o.delivery_fee} total={o.est_total} note={<span style={{ fontSize: 13, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>Final amount confirmed after we check your clothes at pickup.</span>} />
-        )}
-
-        {o.can_change && (
-          <button type="button" onClick={() => setSheet(true)} style={{ alignSelf: "center", height: 44, padding: "0 12px", display: "flex", alignItems: "center", gap: 6, color: C.danger, fontSize: 15, fontWeight: 800, background: "none", border: 0, cursor: "pointer" }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 7 L17 17 M17 7 L7 17" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Cancel order
-          </button>
-        )}
       </main>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, padding: "8px 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8, padding: "8px 12px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}>
         {o.can_change ? (
           <Link href={`/orders/${o.number}/change-pickup`} style={outlineBtn}>
             Change pickup

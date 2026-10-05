@@ -6,11 +6,11 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@/components/icons";
 import { labelIcon, labelTile } from "@/components/pickers";
-import { C, DockArea, Em, Overline, PageTitle, Screen, Sheet, Skeleton, shadowInk } from "@/components/ui";
-import { useAddresses, useOrders, useProfile, useSession } from "@/lib/data";
+import { C, DockArea, Em, NavDock, Overline, PageTitle, Screen, Sheet, Skeleton, shadowInk } from "@/components/ui";
+import { useAddresses, useProfile, useSession } from "@/lib/data";
 import { labelName, prettyPhone } from "@/lib/format";
 import { forgetCheckout, toast, useStore } from "@/lib/store";
-import { friendlyError, supabase } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
 
 const PROFILE_FILL = "M15.5 8.5 a3.5 3.5 0 1 1 -7 0 a3.5 3.5 0 1 1 7 0 Z M5 20 Q5.5 14.5 12 14.5 Q18.5 14.5 19 20 Z";
 
@@ -18,10 +18,10 @@ export default function ProfilePage() {
   const session = useSession();
   return (
     <Screen>
-      <PageTitle plain="Your" accent="profile" />
+      {session === null && <PageTitle plain="Your" accent="profile" />}
       {session === undefined ? (
-        <main style={{ flexGrow: 1, padding: "12px 16px", display: "flex", flexDirection: "column", gap: 12 }} role="status" aria-label="Loading profile">
-          <Skeleton h={92} r={28} />
+        <main style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
+          <Skeleton h={260} r={34} />
           <Skeleton h={48} r={18} />
           <Skeleton h={68} r={22} />
         </main>
@@ -30,7 +30,9 @@ export default function ProfilePage() {
       ) : (
         <LoggedOut />
       )}
-      <DockArea active="profile" />
+      {session ? (
+        <div style={{ padding: "0 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}><NavDock active="profile" /></div>
+      ) : <DockArea active="profile" />}
     </Screen>
   );
 }
@@ -50,8 +52,10 @@ function MoreList({ onLogout }: { onLogout?: () => void }) {
         {row("/prices", "Prices & terms")}
         {row("/privacy", "Privacy policy", !onLogout)}
         {onLogout && (
-          <button type="button" onClick={onLogout} style={{ color: C.ink, display: "flex", alignItems: "center", gap: 10, height: 56, fontSize: 15, fontWeight: 800, background: "none", border: 0, padding: 0, cursor: "pointer", textAlign: "left" }}>
-            <Icon name="log-out" size={18} stroke={2} />
+          <button type="button" onClick={onLogout} style={{ color: C.ink, display: "flex", alignItems: "center", gap: 12, height: 60, fontSize: 15, fontWeight: 800, background: "none", border: 0, padding: 0, cursor: "pointer", textAlign: "left" }}>
+            <span style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 12, background: C.peach, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Icon name="log-out" size={18} stroke={2.2} />
+            </span>
             Log out
           </button>
         )}
@@ -60,9 +64,28 @@ function MoreList({ onLogout }: { onLogout?: () => void }) {
   );
 }
 
+function ProfileMenu() {
+  const rows = [
+    { href: "/contact", label: "Help & contact", icon: "chat" as const, color: C.mint },
+    { href: "/prices", label: "Prices & terms", icon: "receipt" as const, color: C.lemon },
+    { href: "/privacy", label: "Privacy policy", icon: "shield" as const, color: C.lilac },
+  ];
+  return (
+    <section aria-label="Help and policies" style={{ marginTop: 4, display: "flex", flexDirection: "column", padding: "0 14px", borderRadius: 26, background: C.white }}>
+      {rows.map((row, i) => (
+        <Link key={row.href} href={row.href} style={{ display: "flex", alignItems: "center", gap: 12, height: 60, borderBottom: i < rows.length - 1 ? `1px solid ${C.rule}` : undefined, color: C.ink, textDecoration: "none" }}>
+          <span style={{ width: 38, height: 38, flexShrink: 0, borderRadius: 12, background: row.color, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name={row.icon} size={19} /></span>
+          <span style={{ flexGrow: 1, fontSize: 15, fontWeight: 800 }}>{row.label}</span>
+          <Icon name="open" size={18} stroke={2.2} />
+        </Link>
+      ))}
+    </section>
+  );
+}
+
 function LoggedOut() {
   return (
-    <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
       <section style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "22px 18px 18px", borderRadius: 28, background: C.white, textAlign: "center" }}>
         <div aria-hidden="true" style={{ position: "relative", width: 200, height: 150 }}>
           <span style={{ position: "absolute", left: 34, top: 4, width: 140, height: 140, borderRadius: 70, background: C.sky }} />
@@ -96,11 +119,11 @@ function LoggedIn({ userId, email }: { userId: string; email: string }) {
   const qc = useQueryClient();
   const profile = useProfile(userId);
   const addresses = useAddresses(userId);
-  const orders = useOrders();
-  const [sheet, setSheet] = useState<"logout" | "delete" | null>(null);
+  const [sheet, setSheet] = useState<"logout" | null>(null);
   const [busy, setBusy] = useState(false);
   const p = profile.data;
-  const inProgress = (orders.data ?? []).some((o) => o.user_id === userId && ["awaiting_confirmation", "confirmed", "picked_up"].includes(o.status));
+  const firstName = p?.full_name?.trim().split(/\s+/)[0] || "there";
+  const displayEmail = p?.email || email;
 
   async function logout() {
     setBusy(true);
@@ -114,66 +137,53 @@ function LoggedIn({ userId, email }: { userId: string; email: string }) {
     router.replace("/profile");
   }
 
-  async function deleteAccount() {
-    setBusy(true);
-    const { error } = await supabase().rpc("delete_my_account");
-    if (error) {
-      setBusy(false);
-      return toast(friendlyError(error), "danger");
-    }
-    await supabase().auth.signOut({ scope: "local" });
-    forgetCheckout();
-    useStore.setState({ guestTokens: [] });
-    qc.clear();
-    setBusy(false);
-    setSheet(null);
-    toast("Your account has been deleted");
-    router.replace("/");
-  }
-
   if (profile.isLoading || addresses.isLoading)
     return (
-      <main style={{ flexGrow: 1, padding: "12px 16px", display: "flex", flexDirection: "column", gap: 12 }} role="status" aria-label="Loading profile">
-        <Skeleton h={92} r={28} />
-        <Skeleton h={68} r={22} />
+      <main style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
+        <Skeleton h={260} r={34} />
+        <Skeleton h={84} r={26} />
       </main>
     );
 
   return (
-    <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 16px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
-      <section style={{ display: "flex", alignItems: "center", gap: 14, padding: 16, borderRadius: 28, background: C.white }}>
-        <span style={{ width: 60, height: 60, flexShrink: 0, borderRadius: 30, background: C.sky, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon name="profile" size={30} stroke={1.7} fill={["#FFFFFF", PROFILE_FILL]} />
-        </span>
-        <span style={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-          <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.01em" }}>{p?.full_name || "Add your name"}</span>
-          <span style={{ fontSize: 13.5, fontWeight: 600, color: C.graphite, overflow: "hidden", textOverflow: "ellipsis" }}>{p?.email || email}</span>
-          {p?.phone && <span style={{ fontSize: 13.5, fontWeight: 600, color: C.graphite }}>{prettyPhone(p.phone)}</span>}
-        </span>
-        <Link href="/profile/edit" style={{ height: 44, display: "flex", alignItems: "center", color: C.ink, textDecoration: "none" }}>
-          <span style={{ height: 34, padding: "0 14px", borderRadius: 999, background: C.soap, display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 800 }}>
-            <Icon name="edit" size={15} stroke={2} />
-            Edit
+    <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+      <section aria-labelledby="profile-greeting" style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 20, padding: "22px 20px 20px", borderRadius: 34, background: C.lilac }}>
+        <span aria-hidden="true" style={{ position: "absolute", right: -36, top: -40, width: 120, height: 120, borderRadius: 60, background: C.sky, animation: "lmFloat 6s ease-in-out infinite" }} />
+        <span aria-hidden="true" style={{ position: "absolute", right: 96, top: 26, width: 28, height: 28, borderRadius: 14, background: C.lemon, animation: "lmFloat 6s ease-in-out 1.4s infinite" }} />
+        <span aria-hidden="true" style={{ position: "absolute", right: 40, top: 118, width: 14, height: 14, borderRadius: 7, background: C.white, animation: "lmFloat 6s ease-in-out 2.2s infinite" }} />
+        <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <span aria-hidden="true" style={{ width: 72, height: 72, flexShrink: 0, borderRadius: 36, background: C.white, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Icon name="profile" size={36} stroke={1.7} fill={[C.sky, PROFILE_FILL]} />
           </span>
-        </Link>
-      </section>
-      <div style={{ display: "flex", gap: 10, padding: "12px 14px", borderRadius: 18, background: "#ECEAE4", fontSize: 13, lineHeight: 1.4, fontWeight: 600, color: C.graphite }}>
-        <Icon name="info" size={18} stroke={2} color="#55534E" style={{ marginTop: 1 }} />
-        <span>Saved to your account. Changes here fill in your next order automatically.</span>
-      </div>
-
-      <Overline style={{ marginTop: 10 }}>Saved addresses</Overline>
-      {(addresses.data ?? []).map((a) => (
-        <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 10px 12px 14px", borderRadius: 22, background: C.white }}>
-          <span style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 14, background: labelTile[a.label], display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Icon name={labelIcon[a.label]} size={22} />
-          </span>
-          <span style={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 3 }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 800 }}>
-              {labelName(a.label)}
-              {a.is_default && <span style={{ height: 20, padding: "0 8px", borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", fontSize: 11, fontWeight: 800 }}>Default</span>}
+        </div>
+        <div style={{ position: "relative", display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+          <div style={{ flex: "1 1 160px", minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+            <h1 id="profile-greeting" style={{ margin: 0, fontSize: 34, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.035em", overflowWrap: "anywhere" }}>Hi, <Em size={44}>{firstName}.</Em></h1>
+            <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 700, color: "#3F3D39" }}>
+              <Icon name="mail" size={16} stroke={2} />
+              <span title={displayEmail} style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displayEmail}</span>
             </span>
-            <span style={{ fontSize: 13, fontWeight: 600, color: C.graphite, overflow: "hidden", textOverflow: "ellipsis" }}>{[a.line, a.area].filter(Boolean).join(", ")}</span>
+            {p?.phone && <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 700, color: "#3F3D39" }}><Icon name="call" size={16} stroke={2} />{prettyPhone(p.phone)}</span>}
+          </div>
+          <Link href="/profile/edit" style={{ flexShrink: 0, height: 44, padding: "0 14px 0 12px", borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 800, textDecoration: "none" }}>
+            <Icon name="edit" size={16} stroke={2} />Edit profile
+          </Link>
+        </div>
+      </section>
+
+      <h2 style={{ margin: "8px 4px 0", fontSize: 20, fontWeight: 800, letterSpacing: "-0.02em" }}>Your <Em size={24}>addresses</Em></h2>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {(addresses.data ?? []).map((a) => (
+        <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 84, boxSizing: "border-box", padding: "12px 14px", borderRadius: 26, background: C.white }}>
+          <span style={{ width: 52, height: 52, flexShrink: 0, borderRadius: 17, background: labelTile[a.label], display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Icon name={labelIcon[a.label]} size={26} />
+          </span>
+          <span style={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 4 }}>
+            <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 17, fontWeight: 800 }}>
+              {labelName(a.label)}
+              {a.is_default && <span style={{ height: 22, padding: "0 8px", flexShrink: 0, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", fontSize: 11, fontWeight: 800 }}>Default</span>}
+            </span>
+            <span title={[a.line, a.area].filter(Boolean).join(", ")} style={{ fontSize: 14, lineHeight: 1.35, fontWeight: 600, color: C.graphite, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{[a.line, a.area].filter(Boolean).join(", ")}</span>
           </span>
           <Link href={`/profile/addresses/${a.id}`} aria-label={`Edit ${labelName(a.label)} address`} style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 22, background: C.soap, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icon name="edit" size={16} stroke={2} />
@@ -184,11 +194,11 @@ function LoggedIn({ userId, email }: { userId: string; email: string }) {
         <Icon name="add" size={16} stroke={2.6} />
         Add address
       </Link>
+      </div>
 
-      <MoreList onLogout={() => setSheet("logout")} />
-      <button type="button" onClick={() => setSheet("delete")} style={{ alignSelf: "center", height: 44, padding: "0 12px", display: "flex", alignItems: "center", gap: 6, color: C.danger, fontSize: 14, fontWeight: 800, background: "none", border: 0, cursor: "pointer" }}>
-        <Icon name="delete" size={16} stroke={2} />
-        Delete account
+      <ProfileMenu />
+      <button type="button" onClick={() => setSheet("logout")} style={{ marginTop: 4, height: 56, borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, border: 0, cursor: "pointer" }}>
+        <Icon name="log-out" size={18} stroke={2} />Log out
       </button>
 
       <Sheet open={sheet === "logout"} onClose={() => setSheet(null)} label="Log out?" bg={C.white} gap={16}>
@@ -213,35 +223,6 @@ function LoggedIn({ userId, email }: { userId: string; email: string }) {
         </div>
       </Sheet>
 
-      <Sheet open={sheet === "delete"} onClose={() => setSheet(null)} label="Delete your account?" bg={C.white} gap={16}>
-        <span style={{ width: 52, height: 52, borderRadius: 18, background: C.dangerBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon name="delete" size={26} />
-        </span>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <h2 style={{ margin: 0, fontSize: 28, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.03em" }}>
-            Delete your <Em size={34}>account?</Em>
-          </h2>
-          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.45, fontWeight: 500, color: C.graphite }}>
-            This permanently removes your profile, saved addresses and order history from your account. You can&apos;t undo this. We keep your name, phone and email on our customer list, as our{" "}
-            <Link href="/privacy" style={{ color: C.ink, fontWeight: 800 }}>
-              privacy policy
-            </Link>{" "}
-            explains.
-          </p>
-        </div>
-        <div style={{ display: "flex", gap: 10, padding: "12px 14px", borderRadius: 18, background: inProgress ? C.peach : "#ECEAE4", fontSize: 13, lineHeight: 1.4, fontWeight: 600, color: inProgress ? C.ink : C.graphite }}>
-          <Icon name="info" size={18} stroke={2} color={inProgress ? "#141414" : "#55534E"} style={{ marginTop: 1 }} />
-          <span>{inProgress ? "You have an order in progress. Finish or cancel it first, then you can delete your account." : "Have an order in progress? Finish or cancel it first."}</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}>
-          <button type="button" onClick={deleteAccount} disabled={busy || inProgress} style={{ ...sheetInk, background: inProgress ? C.disabled : C.danger, color: inProgress ? C.pebble : C.white, boxShadow: "none", cursor: inProgress ? "not-allowed" : "pointer" }}>
-            {busy ? "Deleting…" : "Delete my account"}
-          </button>
-          <button type="button" onClick={() => setSheet(null)} style={sheetOutline}>
-            Keep my account
-          </button>
-        </div>
-      </Sheet>
     </main>
   );
 }

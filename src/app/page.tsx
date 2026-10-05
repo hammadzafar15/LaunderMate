@@ -19,12 +19,12 @@ export default function HomePage() {
 
   return (
     <Screen>
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 16px 6px", flexShrink: 0 }}>
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 12px 6px", flexShrink: 0 }}>
         <Logo />
       </header>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "22px 16px 16px", display: "flex", flexDirection: "column", gap: 28 }}>
+      <main className="lm-home-main" style={{ flexGrow: 1, minHeight: 0, overflow: "hidden", padding: "22px 12px 16px", display: "flex", flexDirection: "column", gap: 28 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <h1 style={{ margin: 0, fontSize: 34, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em", textWrap: "balance" }}>
+          <h1 className="lm-home-title" style={{ margin: 0, fontSize: 34, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em", textWrap: "balance" }}>
             What&nbsp;
             <br />
             <em className="lm-serif" style={{ fontSize: 40, letterSpacing: "-0.4px" }}>
@@ -34,10 +34,10 @@ export default function HomePage() {
           </h1>
           <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>Pick one or more. You&apos;ll add clothes next.</p>
         </div>
-        <div role="group" aria-label="Services" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+        <div role="group" aria-label="Services" className="lm-home-grid">
           {!catalog &&
             !error &&
-            [0, 1, 2, 3].map((i) => <Skeleton key={i} h={190} r={28} />)}
+            [0, 1, 2, 3].map((i) => <Skeleton key={i} h={190} r={28} style={{ height: "100%" }} />)}
           {error && (
             <button type="button" onClick={() => refetch()} style={{ gridColumn: "1 / -1", height: 120, borderRadius: 28, border: 0, background: C.white, fontSize: 15, fontWeight: 700, color: C.graphite, cursor: "pointer" }}>
               Couldn&apos;t load services. Tap to try again.
@@ -50,6 +50,7 @@ export default function HomePage() {
               <button
                 key={s.id}
                 type="button"
+                className="lm-home-card"
                 onClick={() => toggle(s.id)}
                 aria-pressed={on}
                 style={{

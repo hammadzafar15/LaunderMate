@@ -1,11 +1,16 @@
 "use client";
 
-import { Suspense } from "react";
+import Link from "next/link";
+import { Suspense, type CSSProperties } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { C, DockArea, Em, Screen, Skeleton } from "@/components/ui";
+import { C, Em, NavDock, Screen, Skeleton, shadowInk } from "@/components/ui";
 import { useCatalog, useOrders, useSession } from "@/lib/data";
 import { orderNo, telLink, waLink } from "@/lib/format";
+import styles from "./contact.module.css";
+
+const cardStyle: CSSProperties = { display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 18, minHeight: 132, boxSizing: "border-box", padding: 16, borderRadius: 28, color: C.ink, textDecoration: "none", minWidth: 0 };
+const tileStyle: CSSProperties = { width: 42, height: 42, flexShrink: 0, borderRadius: 14, background: C.white, display: "flex", alignItems: "center", justifyContent: "center" };
 
 export default function ContactPage() {
   return (
@@ -17,7 +22,7 @@ export default function ContactPage() {
 
 function Contact() {
   const sp = useSearchParams();
-  const { catalog } = useCatalog();
+  const { catalog, error, refetch } = useCatalog();
   const session = useSession();
   const orders = useOrders(session !== undefined);
   const s = catalog?.settings;
@@ -25,97 +30,82 @@ function Contact() {
   const fromQuery = Number(sp.get("order"));
   const latest = (orders.data ?? []).find((o) => ["awaiting_confirmation", "confirmed", "picked_up"].includes(o.status)) ?? orders.data?.[0];
   const num = Number.isFinite(fromQuery) && fromQuery > 0 ? fromQuery : latest?.number;
-  const ref = num ? ` (order ${orderNo(num)})` : "";
 
-  const quick: { tile: string; icon: Parameters<typeof Icon>[0]["name"]; label: string; text: string }[] = [
-    { tile: C.sky, icon: "pickup", label: "Where is my order?", text: `Hi LaunderMate, where is my order${ref}?` },
-    { tile: C.lemon, icon: "time", label: "Change my pickup time", text: `Hi LaunderMate, I'd like to change my pickup time${ref}.` },
-    { tile: C.mint, icon: "orders", label: "Ask about a price", text: `Hi LaunderMate, I have a question about a price${ref}.` },
-    { tile: C.lilac, icon: "chat", label: "Something else", text: `Hi LaunderMate${ref}, ` },
+  const cards = [
+    { title: "Call us", icon: "call" as const, color: C.lemon, value: s?.call_number, href: s?.call_number ? telLink(s.call_number) : undefined },
+    { title: "Visit the shop", icon: "address" as const, color: C.sky, value: s?.shop_address, href: s?.shop_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.shop_address)}` : undefined },
   ];
 
   return (
     <Screen>
-      <header style={{ display: "flex", flexDirection: "column", gap: 8, padding: "26px 16px 8px", flexShrink: 0 }}>
-        <h1 style={{ margin: 0, fontSize: 34, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em" }}>
-          We&apos;re here <Em size={40}>to help</Em>
-        </h1>
-        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>Questions about an order or pricing? Message us on WhatsApp.</p>
-      </header>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "14px 16px 16px", display: "flex", flexDirection: "column", gap: 14 }}>
-        {!s ? (
-          <Skeleton h={220} r={28} />
-        ) : (
-          <section style={{ display: "flex", flexDirection: "column", gap: 16, padding: 20, borderRadius: 28, background: C.ink, color: C.white }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true">
-                <rect width="48" height="48" rx="15" fill="#FFFFFF" />
-                <circle cx="24" cy="26.5" r="12.5" fill="none" stroke="#141414" strokeWidth="3.2" />
-                <path d="M13.15 27.5 C16.5 24.5 20 24.5 23.5 27.5 C27 30.5 31 30.5 34.85 27.5 A10.9 10.9 0 0 1 13.15 27.5 Z" fill="#C7E6FD" />
-                <circle cx="29.5" cy="20.5" r="2.1" fill="#141414" />
-                <circle cx="11" cy="9.5" r="1.7" fill="#141414" />
-                <circle cx="16.5" cy="9.5" r="1.7" fill="#141414" opacity="0.45" />
-              </svg>
-              <span role="img" aria-label="LaunderMate" style={{ fontSize: 24, fontWeight: 800, letterSpacing: "-0.045em", lineHeight: 1 }}>
-                launder
-                <span className="lm-serif" style={{ fontSize: 27, letterSpacing: "-0.02em" }}>
-                  mate
-                </span>
-              </span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 14, fontWeight: 600, color: "#D9D6D0" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Icon name="time" size={18} stroke={2} />
-                {s.opening_hours}
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Icon name="address" size={18} stroke={2} />
-                {s.shop_address}
-              </span>
-            </div>
-            <div style={{ display: "flex", gap: 8 }}>
-              <a
-                href={waLink(s.whatsapp_number, num ? `Hi LaunderMate, about my order ${orderNo(num)}` : "Hi LaunderMate")}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ flexGrow: 1, height: 54, borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, textDecoration: "none" }}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M20 11.5 Q20 17.5 12.5 17.5 Q11 17.5 9.7 17.2 L5.5 19.5 L6.4 15.8 Q4 14.2 4 11.5 Q4 5.5 12 5.5 Q20 5.5 20 11.5 Z" fill="#CBEBD0" transform="translate(1.2 1.2)" />
-                  <path d="M20 11.5 Q20 17.5 12.5 17.5 Q11 17.5 9.7 17.2 L5.5 19.5 L6.4 15.8 Q4 14.2 4 11.5 Q4 5.5 12 5.5 Q20 5.5 20 11.5 Z" stroke="#141414" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Chat on WhatsApp
-              </a>
-              <a href={telLink(s.call_number)} style={{ width: 112, height: 54, boxSizing: "border-box", borderRadius: 999, border: "1.5px solid #5E5B56", color: C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 800, textDecoration: "none" }}>
-                <Icon name="call" size={18} stroke={2} />
-                Call us
-              </a>
-            </div>
-          </section>
-        )}
-        <div style={{ display: "flex", flexDirection: "column", gap: 4, padding: "6px 4px 0" }}>
-          <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: C.pebble }}>Quick questions</span>
-          <span style={{ fontSize: 13, fontWeight: 500, color: C.graphite }}>{num ? "Opens WhatsApp with your order number filled in." : "Opens WhatsApp with your question filled in."}</span>
-        </div>
-        <section style={{ display: "flex", flexDirection: "column", padding: "4px 10px", borderRadius: 24, background: C.white }}>
-          {quick.map((q, i) => (
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+        <section aria-labelledby="contact-title" style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 22, padding: "22px 20px 20px", borderRadius: 34, background: C.mint }}>
+          <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: -30, top: -34, width: 110, height: 110, borderRadius: 55, background: C.lemon }} />
+          <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: 92, top: 22, width: 26, height: 26, borderRadius: 13, background: C.sky, animationDelay: "1.4s" }} />
+          <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: 34, top: 196, width: 14, height: 14, borderRadius: 7, background: C.white, animationDelay: "2.2s" }} />
+          <div aria-hidden="true" style={{ position: "relative", display: "flex", flexDirection: "column", gap: 8, paddingTop: 48 }}>
+            <span style={{ alignSelf: "flex-start", background: C.white, color: C.ink, borderRadius: "20px 20px 20px 6px", maxWidth: 240, padding: "10px 14px", fontSize: 14, lineHeight: 1.35, fontWeight: 700 }}>Hi! Can I add one more bag to my pickup?</span>
+            <span style={{ alignSelf: "flex-end", background: C.ink, color: C.white, borderRadius: "20px 20px 6px 20px", maxWidth: 240, padding: "10px 14px", fontSize: 14, lineHeight: 1.35, fontWeight: 700 }}>Of course, Ayesha. Just bring it along!</span>
+            <span style={{ alignSelf: "flex-start", display: "flex", gap: 5, padding: "13px 14px", borderRadius: "20px 20px 20px 6px", background: C.white }}>
+              {[0, 0.15, 0.3].map((delay) => <span key={delay} className={styles.dot} style={{ width: 7, height: 7, borderRadius: 4, background: C.ink, animationDelay: `${delay}s` }} />)}
+            </span>
+          </div>
+          <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 8 }}>
+            <h1 id="contact-title" style={{ margin: 0, fontSize: 34, lineHeight: 1.02, fontWeight: 800, letterSpacing: "-0.035em" }}>
+              Questions?<br /><Em size={42}>Just say hi.</Em>
+            </h1>
+            <p style={{ margin: 0, fontSize: 15, lineHeight: 1.4, fontWeight: 600, color: "#3F3D39" }}>Message us about an order, prices or pickup.</p>
+          </div>
+          {s ? (
             <a
-              key={q.label}
-              href={s ? waLink(s.whatsapp_number, q.text) : "#"}
+              href={waLink(s.whatsapp_number, num ? `Hi LaunderMate, about my order ${orderNo(num)}` : "Hi LaunderMate")}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ display: "flex", alignItems: "center", gap: 14, height: 64, padding: "0 6px", borderBottom: i < quick.length - 1 ? `1px solid ${C.rule}` : "none", color: C.ink, textDecoration: "none" }}
+              style={{ position: "relative", height: 60, flexShrink: 0, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, fontSize: 16, fontWeight: 800, textDecoration: "none", boxShadow: shadowInk }}
             >
-              <span style={{ width: 40, height: 40, flexShrink: 0, borderRadius: 13, background: q.tile, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Icon name={q.icon} size={20} />
+              <span style={{ width: 34, height: 34, flexShrink: 0, borderRadius: 17, background: C.white, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Icon name="chat" size={20} stroke={2} color={C.ink} fill={[C.mint, "M20 11.5 Q20 17.5 12.5 17.5 Q11 17.5 9.7 17.2 L5.5 19.5 L6.4 15.8 Q4 14.2 4 11.5 Q4 5.5 12 5.5 Q20 5.5 20 11.5 Z"]} />
               </span>
-              <span style={{ flexGrow: 1, fontSize: 15, fontWeight: 800 }}>{q.label}</span>
-              <Icon name="open" size={18} stroke={2.2} />
+              Chat on WhatsApp
+              <Icon name="next" size={18} stroke={2.4} />
+            </a>
+          ) : error ? (
+            <div role="alert" style={{ position: "relative", padding: 16, borderRadius: 18, background: C.white, fontSize: 14, color: C.graphite }}>
+              <p style={{ margin: "0 0 10px" }}>We couldn&apos;t load our contact details.</p>
+              <button type="button" onClick={() => void refetch()} style={{ border: 0, borderRadius: 999, padding: "10px 18px", background: C.ink, color: C.white, fontWeight: 800, cursor: "pointer" }}>Try again</button>
+            </div>
+          ) : (
+            <div role="status" aria-label="Loading contact options" style={{ position: "relative" }}><Skeleton h={60} r={999} /></div>
+          )}
+        </section>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+          {cards.map((card) => (
+            <a key={card.title} href={card.href} aria-disabled={!card.href} target={card.icon === "address" ? "_blank" : undefined} rel={card.icon === "address" ? "noopener noreferrer" : undefined} style={{ ...cardStyle, background: card.color }}>
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <span style={tileStyle}><Icon name={card.icon} size={21} /></span>
+                <span style={{ width: 32, height: 32, flexShrink: 0, borderRadius: 16, background: "rgba(255, 255, 255, 0.6)", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="next" size={15} stroke={2.4} style={{ transform: "rotate(-45deg)" }} /></span>
+              </span>
+              <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <span style={{ fontSize: 17, fontWeight: 800 }}>{card.title}</span>
+                {s || error ? <span style={{ fontSize: 13, lineHeight: 1.35, fontWeight: 600, color: "#3F3D39", overflowWrap: "anywhere" }}>{card.value || "Unavailable"}</span> : <Skeleton h={18} r={6} />}
+              </span>
             </a>
           ))}
-        </section>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 12px 12px 16px", borderRadius: 22, background: C.white }}>
+          <Icon name="time" size={20} stroke={2} />
+          <span style={{ flexGrow: 1, minWidth: 0, fontSize: 15, fontWeight: 800 }}>{s ? s.opening_hours : error ? "Hours unavailable" : <Skeleton h={20} r={6} />}</span>
+          <span style={{ height: 30, padding: "0 12px", flexShrink: 0, borderRadius: 999, background: C.mint, display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 800 }}>
+            <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: "#1F8A4C" }} />Shop hours
+          </span>
+        </div>
+        <Link href="/orders" style={{ alignSelf: "center", marginTop: 4, minHeight: 40, padding: "0 8px", display: "flex", alignItems: "center", gap: 6, color: C.graphite, fontSize: 13, fontWeight: 700, textDecoration: "none" }}>
+          Change or cancel a pickup in <span style={{ color: C.ink, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>Orders</span>
+        </Link>
       </main>
-      <DockArea active="chat" />
+      <div style={{ padding: "0 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}>
+        <NavDock active="chat" />
+      </div>
     </Screen>
   );
 }
