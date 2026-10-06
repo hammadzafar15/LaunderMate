@@ -156,7 +156,7 @@ function SaveDetails({ order, googleOn, onSaved, onDismiss }: { order: Order; go
   return (
     <section aria-labelledby="lm-save-h" className="lm-save-in" style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 12, padding: 16, borderRadius: 28, background: C.white }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <span className="lm-save-icon" style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 16, background: C.soap, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <span style={{ width: 48, height: 48, flexShrink: 0, borderRadius: 16, background: C.soap, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Icon name="profile" size={24} stroke={1.8} fill={[C.lilac, "M15.5 8.5 a3.5 3.5 0 1 1 -7 0 a3.5 3.5 0 1 1 7 0 Z M5 20 Q5.5 14.5 12 14.5 Q18.5 14.5 19 20 Z"]} />
         </span>
         <h2 id="lm-save-h" style={{ margin: 0, fontSize: 21, lineHeight: 1.12, fontWeight: 800, letterSpacing: "-0.02em" }}>

@@ -19,7 +19,7 @@ export function TagCard({ order, colour, changeHref, returnWindow }: { order: Or
       <span aria-hidden="true" style={{ position: "absolute", left: 22, top: -22, width: 18, height: 18, borderRadius: 9, border: "1.6px solid #141414", background: C.lemon, boxSizing: "border-box", animation: "lmFloat 4.6s ease-in-out -2.4s infinite" }} />
       {/* The tag hangs from its hook: it drops in and swings to rest around the top of the hook. */}
       <div className="lm-tag-swing" style={{ position: "relative" }}>
-      <section className="lm-tag-sheen" style={{ position: "relative", padding: "46px 22px 20px", borderRadius: 28, background: colour }}>
+      <section style={{ position: "relative", padding: "46px 22px 20px", borderRadius: 28, background: colour }}>
         <span aria-hidden="true" style={{ position: "absolute", top: 16, left: "calc(50% - 11px)", width: 22, height: 22, borderRadius: 11, background: C.soap, boxShadow: "inset 0 2px 0 rgba(20, 20, 20, 0.14)" }} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span className="lm-tag-pill" style={{ display: "flex", alignItems: "center", gap: 6, height: 30, padding: "0 12px 0 6px", borderRadius: 999, background: C.ink, color: C.white, fontSize: 13, fontWeight: 800, whiteSpace: "nowrap" }}>
