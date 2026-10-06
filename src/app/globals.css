@@ -283,283 +283,6 @@ a:active {
 }
 
 /* ---------- Order placed: the tag drops onto its hook and swings to rest ---------- */
-/* The tag lowers onto its string, easing to a stop, and the landing sets off one soft sway.
-   Sampled from a damped oscillation so the motion stays continuous. */
-@keyframes lmTagLower {
-  0.000% {
-    transform: translateY(-26.00px) rotate(0.000deg);
-  }
-  1.111% {
-    transform: translateY(-23.35px) rotate(0.000deg);
-  }
-  2.222% {
-    transform: translateY(-20.89px) rotate(0.000deg);
-  }
-  3.333% {
-    transform: translateY(-18.61px) rotate(0.000deg);
-  }
-  4.444% {
-    transform: translateY(-16.49px) rotate(0.000deg);
-  }
-  5.556% {
-    transform: translateY(-14.55px) rotate(0.000deg);
-  }
-  6.667% {
-    transform: translateY(-12.77px) rotate(0.000deg);
-  }
-  7.778% {
-    transform: translateY(-11.13px) rotate(0.000deg);
-  }
-  8.889% {
-    transform: translateY(-9.64px) rotate(0.000deg);
-  }
-  10.000% {
-    transform: translateY(-8.30px) rotate(0.000deg);
-  }
-  11.111% {
-    transform: translateY(-7.08px) rotate(0.000deg);
-  }
-  12.222% {
-    transform: translateY(-5.99px) rotate(0.000deg);
-  }
-  13.333% {
-    transform: translateY(-5.01px) rotate(0.000deg);
-  }
-  14.444% {
-    transform: translateY(-4.15px) rotate(0.000deg);
-  }
-  15.556% {
-    transform: translateY(-3.40px) rotate(0.000deg);
-  }
-  16.667% {
-    transform: translateY(-2.74px) rotate(0.000deg);
-  }
-  17.778% {
-    transform: translateY(-2.17px) rotate(0.000deg);
-  }
-  18.889% {
-    transform: translateY(-1.69px) rotate(0.000deg);
-  }
-  20.000% {
-    transform: translateY(-1.28px) rotate(0.000deg);
-  }
-  21.111% {
-    transform: translateY(-0.95px) rotate(0.000deg);
-  }
-  22.222% {
-    transform: translateY(-0.68px) rotate(0.000deg);
-  }
-  23.333% {
-    transform: translateY(-0.46px) rotate(0.000deg);
-  }
-  24.444% {
-    transform: translateY(-0.30px) rotate(0.000deg);
-  }
-  25.556% {
-    transform: translateY(-0.18px) rotate(0.000deg);
-  }
-  26.667% {
-    transform: translateY(-0.10px) rotate(0.000deg);
-  }
-  27.778% {
-    transform: translateY(-0.05px) rotate(0.000deg);
-  }
-  28.889% {
-    transform: translateY(-0.02px) rotate(0.000deg);
-  }
-  30.000% {
-    transform: translateY(-0.00px) rotate(0.000deg);
-  }
-  31.111% {
-    transform: translateY(-0.00px) rotate(0.000deg);
-  }
-  32.222% {
-    transform: translateY(0.00px) rotate(0.194deg);
-  }
-  33.333% {
-    transform: translateY(0.00px) rotate(0.502deg);
-  }
-  34.444% {
-    transform: translateY(0.00px) rotate(0.772deg);
-  }
-  35.556% {
-    transform: translateY(0.00px) rotate(1.005deg);
-  }
-  36.667% {
-    transform: translateY(0.00px) rotate(1.201deg);
-  }
-  37.778% {
-    transform: translateY(0.00px) rotate(1.360deg);
-  }
-  38.889% {
-    transform: translateY(0.00px) rotate(1.483deg);
-  }
-  40.000% {
-    transform: translateY(0.00px) rotate(1.572deg);
-  }
-  41.111% {
-    transform: translateY(0.00px) rotate(1.629deg);
-  }
-  42.222% {
-    transform: translateY(0.00px) rotate(1.656deg);
-  }
-  43.333% {
-    transform: translateY(0.00px) rotate(1.656deg);
-  }
-  44.444% {
-    transform: translateY(0.00px) rotate(1.630deg);
-  }
-  45.556% {
-    transform: translateY(0.00px) rotate(1.583deg);
-  }
-  46.667% {
-    transform: translateY(0.00px) rotate(1.516deg);
-  }
-  47.778% {
-    transform: translateY(0.00px) rotate(1.433deg);
-  }
-  48.889% {
-    transform: translateY(0.00px) rotate(1.336deg);
-  }
-  50.000% {
-    transform: translateY(0.00px) rotate(1.229deg);
-  }
-  51.111% {
-    transform: translateY(0.00px) rotate(1.113deg);
-  }
-  52.222% {
-    transform: translateY(0.00px) rotate(0.991deg);
-  }
-  53.333% {
-    transform: translateY(0.00px) rotate(0.867deg);
-  }
-  54.444% {
-    transform: translateY(0.00px) rotate(0.741deg);
-  }
-  55.556% {
-    transform: translateY(0.00px) rotate(0.616deg);
-  }
-  56.667% {
-    transform: translateY(0.00px) rotate(0.494deg);
-  }
-  57.778% {
-    transform: translateY(0.00px) rotate(0.376deg);
-  }
-  58.889% {
-    transform: translateY(0.00px) rotate(0.263deg);
-  }
-  60.000% {
-    transform: translateY(0.00px) rotate(0.158deg);
-  }
-  61.111% {
-    transform: translateY(0.00px) rotate(0.060deg);
-  }
-  62.222% {
-    transform: translateY(0.00px) rotate(-0.030deg);
-  }
-  63.333% {
-    transform: translateY(0.00px) rotate(-0.110deg);
-  }
-  64.444% {
-    transform: translateY(0.00px) rotate(-0.181deg);
-  }
-  65.556% {
-    transform: translateY(0.00px) rotate(-0.243deg);
-  }
-  66.667% {
-    transform: translateY(0.00px) rotate(-0.295deg);
-  }
-  67.778% {
-    transform: translateY(0.00px) rotate(-0.337deg);
-  }
-  68.889% {
-    transform: translateY(0.00px) rotate(-0.371deg);
-  }
-  70.000% {
-    transform: translateY(0.00px) rotate(-0.395deg);
-  }
-  71.111% {
-    transform: translateY(0.00px) rotate(-0.412deg);
-  }
-  72.222% {
-    transform: translateY(0.00px) rotate(-0.420deg);
-  }
-  73.333% {
-    transform: translateY(0.00px) rotate(-0.422deg);
-  }
-  74.444% {
-    transform: translateY(0.00px) rotate(-0.417deg);
-  }
-  75.556% {
-    transform: translateY(0.00px) rotate(-0.406deg);
-  }
-  76.667% {
-    transform: translateY(0.00px) rotate(-0.390deg);
-  }
-  77.778% {
-    transform: translateY(0.00px) rotate(-0.370deg);
-  }
-  78.889% {
-    transform: translateY(0.00px) rotate(-0.346deg);
-  }
-  80.000% {
-    transform: translateY(0.00px) rotate(-0.319deg);
-  }
-  81.111% {
-    transform: translateY(0.00px) rotate(-0.290deg);
-  }
-  82.222% {
-    transform: translateY(0.00px) rotate(-0.260deg);
-  }
-  83.333% {
-    transform: translateY(0.00px) rotate(-0.228deg);
-  }
-  84.444% {
-    transform: translateY(0.00px) rotate(-0.196deg);
-  }
-  85.556% {
-    transform: translateY(0.00px) rotate(-0.164deg);
-  }
-  86.667% {
-    transform: translateY(0.00px) rotate(-0.133deg);
-  }
-  87.778% {
-    transform: translateY(0.00px) rotate(-0.103deg);
-  }
-  88.889% {
-    transform: translateY(0.00px) rotate(-0.074deg);
-  }
-  90.000% {
-    transform: translateY(0.00px) rotate(-0.046deg);
-  }
-  91.111% {
-    transform: translateY(0.00px) rotate(-0.021deg);
-  }
-  92.222% {
-    transform: translateY(0.00px) rotate(0.002deg);
-  }
-  93.333% {
-    transform: translateY(0.00px) rotate(0.023deg);
-  }
-  94.444% {
-    transform: translateY(0.00px) rotate(0.042deg);
-  }
-  95.556% {
-    transform: translateY(0.00px) rotate(0.058deg);
-  }
-  96.667% {
-    transform: translateY(0.00px) rotate(0.072deg);
-  }
-  97.778% {
-    transform: translateY(0.00px) rotate(0.083deg);
-  }
-  98.889% {
-    transform: translateY(0.00px) rotate(0.092deg);
-  }
-  100% {
-    transform: none;
-  }
-}
 /* The ink pill opens out from its check mark. */
 @keyframes lmPillOpen {
   from {
@@ -567,15 +290,6 @@ a:active {
   }
   to {
     clip-path: inset(0 0 0 0 round 15px);
-  }
-}
-/* The string's path runs bottom → top, so a negative offset draws it from the hook downwards. */
-@keyframes lmStringDown {
-  from {
-    stroke-dashoffset: -1;
-  }
-  to {
-    stroke-dashoffset: 0;
   }
 }
 @keyframes lmDraw {
@@ -598,21 +312,8 @@ a:active {
   }
 }
 
-.lm-tag-string {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: lmStringDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.05s backwards;
-}
-.lm-tag-lower {
-  transform-origin: 50% -48px; /* top of the hanger hook */
-  animation: lmTagLower 1.9s linear 0.3s backwards;
-}
-/* The tag itself fades in as it starts to lower; the string is already there. */
-.lm-tag-body {
-  animation: lmFade 0.3s ease-out 0.3s backwards;
-}
 .lm-tag-check {
-  animation: lmCheckIn 0.32s var(--ease-settle) 0.85s backwards;
+  animation: lmCheckIn 0.32s var(--ease-settle) 0.7s backwards;
 }
 .lm-draw {
   stroke-dasharray: 1;
@@ -620,24 +321,24 @@ a:active {
   animation: lmDraw 0.32s ease-out 0.25s backwards;
 }
 .lm-tag-check .lm-draw {
-  animation-delay: 1s;
+  animation-delay: 0.85s;
 }
 .lm-tag-pill {
-  animation: lmPillOpen 0.5s var(--ease-settle) 1.1s backwards;
+  animation: lmPillOpen 0.5s var(--ease-settle) 0.95s backwards;
 }
 .lm-tag-pill-text {
-  animation: lmFade 0.3s ease-out 1.25s backwards;
+  animation: lmFade 0.3s ease-out 1.1s backwards;
 }
 
 /* What follows the tag waits for it to settle. */
 .lm-after-tag {
-  animation: lmPanelIn 0.4s var(--ease-settle) 1.5s backwards;
+  animation: lmPanelIn 0.4s var(--ease-settle) 1.4s backwards;
 }
 /* "Save your details" arrives last, with one soft glow to draw the eye. */
 .lm-save-in {
   animation:
-    lmPanelIn 0.45s var(--ease-settle) 1.75s backwards,
-    lmGlow 1.2s ease-out 2.3s;
+    lmPanelIn 0.45s var(--ease-settle) 1.65s backwards,
+    lmGlow 1.2s ease-out 2.2s;
 }
 
 /* ---------- Screen entry, nav and tab switching (from the codex/micro-animations branch) ---------- */
@@ -653,21 +354,29 @@ a:active {
 .lm-screen > main.lm-stagger {
   animation: none;
 }
-.lm-stagger > *,
-.lm-home-grid > * {
+.lm-stagger > * {
   animation: lmRise 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-.lm-stagger > :nth-child(2),
-.lm-home-grid > :nth-child(2) {
+.lm-stagger > :nth-child(2) {
   animation-delay: 0.04s;
 }
-.lm-stagger > :nth-child(3),
-.lm-home-grid > :nth-child(3) {
+.lm-stagger > :nth-child(3) {
   animation-delay: 0.08s;
 }
-.lm-stagger > :nth-child(4),
-.lm-home-grid > :nth-child(4) {
+.lm-stagger > :nth-child(4) {
   animation-delay: 0.12s;
+}
+.lm-home-grid > * {
+  animation: lmFade 0.3s ease-out backwards;
+}
+.lm-home-grid > :nth-child(2) {
+  animation-delay: 0.03s;
+}
+.lm-home-grid > :nth-child(3) {
+  animation-delay: 0.06s;
+}
+.lm-home-grid > :nth-child(4) {
+  animation-delay: 0.09s;
 }
 .lm-stagger > :nth-child(5) {
   animation-delay: 0.16s;

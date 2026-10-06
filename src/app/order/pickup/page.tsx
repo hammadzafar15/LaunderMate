@@ -13,6 +13,7 @@ import { toast, useStore } from "@/lib/store";
 import { useCartTotals } from "@/lib/cart";
 import { errorCode, friendlyError, supabase } from "@/lib/supabase";
 import { inServiceArea } from "@/lib/geo";
+import { unlockSound } from "@/lib/sound";
 
 type Errors = Partial<Record<"name" | "phone" | "email" | "address", string>>;
 
@@ -108,6 +109,7 @@ export default function PickupDetailsPage() {
 
   async function place() {
     if (placing) return;
+    unlockSound(); // lets the order-placed screen play its sounds after this tap
     setFailed(false);
     setSlotMsg(null);
     const e = validate();
