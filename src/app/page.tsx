@@ -18,11 +18,9 @@ export default function HomePage() {
   const chosen = services.filter((s) => picked.includes(s.id));
   const canGo = hydrated && chosen.length > 0;
   const selectedCount = hydrated ? chosen.length : 0;
-  const description = selectedCount === 0
+  const description = selectedCount <= 1
     ? "Pick one or more. You'll add clothes next."
-    : selectedCount === 1
-      ? "Add another service, or choose clothes next."
-      : "You'll add clothes for each service next.";
+    : "You'll add clothes for each service next.";
 
   return (
     <Screen>
