@@ -38,7 +38,7 @@ function Contact() {
 
   return (
     <Screen>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px", display: "flex", flexDirection: "column", gap: 10 }}>
         <section aria-labelledby="contact-title" style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 22, padding: "22px 20px 20px", borderRadius: 34, background: C.mint }}>
           <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: -30, top: -34, width: 110, height: 110, borderRadius: 55, background: C.lemon }} />
           <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: 92, top: 22, width: 26, height: 26, borderRadius: 13, background: C.sky, animationDelay: "1.4s" }} />
