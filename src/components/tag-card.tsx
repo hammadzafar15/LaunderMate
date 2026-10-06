@@ -17,9 +17,9 @@ export function TagCard({ order, colour, changeHref, returnWindow }: { order: Or
       <span aria-hidden="true" style={{ position: "absolute", right: 18, top: -30, width: 30, height: 30, borderRadius: 15, border: "1.8px solid #141414", background: "#FFFFFF", boxSizing: "border-box", animation: "lmFloat 5s ease-in-out infinite" }} />
       <span aria-hidden="true" style={{ position: "absolute", right: 58, top: -12, width: 14, height: 14, borderRadius: 7, border: "1.6px solid #141414", background: C.lilac, boxSizing: "border-box", animation: "lmFloat 4s ease-in-out -1.5s infinite" }} />
       <span aria-hidden="true" style={{ position: "absolute", left: 22, top: -22, width: 18, height: 18, borderRadius: 9, border: "1.6px solid #141414", background: C.lemon, boxSizing: "border-box", animation: "lmFloat 4.6s ease-in-out -2.4s infinite" }} />
-      {/* The tag hangs from its hook: it drops in and swings to rest around the top of the hook. */}
-      <div className="lm-tag-swing" style={{ position: "relative" }}>
-      <section style={{ position: "relative", padding: "46px 22px 20px", borderRadius: 28, background: colour }}>
+      {/* The string draws down from the hook, then the tag appears and lowers with it, swaying once to rest. */}
+      <div className="lm-tag-lower" style={{ position: "relative" }}>
+      <section className="lm-tag-body" style={{ position: "relative", padding: "46px 22px 20px", borderRadius: 28, background: colour }}>
         <span aria-hidden="true" style={{ position: "absolute", top: 16, left: "calc(50% - 11px)", width: 22, height: 22, borderRadius: 11, background: C.soap, boxShadow: "inset 0 2px 0 rgba(20, 20, 20, 0.14)" }} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span className="lm-tag-pill" style={{ display: "flex", alignItems: "center", gap: 6, height: 30, padding: "0 12px 0 6px", borderRadius: 999, background: C.ink, color: C.white, fontSize: 13, fontWeight: 800, whiteSpace: "nowrap" }}>
@@ -68,7 +68,7 @@ export function TagCard({ order, colour, changeHref, returnWindow }: { order: Or
         )}
       </section>
       <svg width="70" height="76" viewBox="0 0 70 76" fill="none" aria-hidden="true" style={{ position: "absolute", left: "calc(50% - 35px)", top: -48 }}>
-        <path d="M35 75 C35 52 28 42 31 29 C34 16 46 10 52 0" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" />
+        <path className="lm-tag-string" pathLength={1} d="M35 75 C35 52 28 42 31 29 C34 16 46 10 52 0" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
       </div>
     </div>
