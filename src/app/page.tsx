@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { HomeDescription } from "@/components/home-description";
 import { Icon, Logo, ServiceIcon } from "@/components/icons";
 import { C, DockArea, Screen, Skeleton, shadowInk } from "@/components/ui";
 import { useCatalog, useHydrated } from "@/lib/data";
@@ -24,6 +25,10 @@ export default function HomePage() {
   const services = catalog?.services ?? [];
   const chosen = services.filter((s) => picked.includes(s.id));
   const canGo = hydrated && chosen.length > 0;
+  const selectedCount = hydrated ? chosen.length : 0;
+  const description = selectedCount <= 1
+    ? "Pick one or more. You'll add clothes next."
+    : "You'll add clothes for each service next.";
 
   return (
     <Screen>
@@ -40,7 +45,7 @@ export default function HomePage() {
             </em>
             &nbsp;do you need?
           </h1>
-          <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>Pick one or more. You&apos;ll add clothes next.</p>
+          <HomeDescription text={description} />
         </div>
         <div role="group" aria-label="Services" className={intro ? "lm-home-grid lm-home-intro" : "lm-home-grid"}>
           {!catalog &&
