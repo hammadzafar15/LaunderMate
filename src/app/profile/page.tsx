@@ -20,7 +20,7 @@ export default function ProfilePage() {
     <Screen>
       {session === null && <PageTitle plain="Your" accent="profile" />}
       {session === undefined ? (
-        <main className="lm-still" style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
+        <main style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
           <Skeleton h={260} r={34} />
           <Skeleton h={48} r={18} />
           <Skeleton h={68} r={22} />
@@ -139,7 +139,7 @@ function LoggedIn({ userId, email }: { userId: string; email: string }) {
 
   if (profile.isLoading || addresses.isLoading)
     return (
-      <main className="lm-still" style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
+      <main style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
         <Skeleton h={260} r={34} />
         <Skeleton h={84} r={26} />
       </main>

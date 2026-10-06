@@ -30,7 +30,7 @@ export default function ReviewPage() {
   return (
     <Screen>
       <StepHeader title="Review order" step={3} backHref="/order/clothes" backLabel="Back to clothes" />
-      <main className="lm-scroll lm-stagger" style={{ flexGrow: 1, minHeight: 0, padding: "14px 12px 16px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "14px 12px 16px", display: "flex", flexDirection: "column", gap: 18 }}>
         <OrderSummaryCard
           title="Your items"
           pieces={t.pieces}

@@ -64,7 +64,7 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ number:
           ) : undefined
         }
       />
-      <main className="lm-scroll lm-stagger" style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px", display: "flex", flexDirection: "column", gap: 14 }}>
         {cancelled ? (
           <section aria-label="Order status" style={{ display: "flex", alignItems: "center", gap: 14, padding: 18, borderRadius: 24, background: C.white }}>
             <span style={{ width: 52, height: 52, flexShrink: 0, borderRadius: 18, background: "#ECEAE4", display: "flex", alignItems: "center", justifyContent: "center" }}>

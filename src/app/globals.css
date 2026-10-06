@@ -341,34 +341,12 @@ a:active {
     lmGlow 1.2s ease-out 2.2s;
 }
 
-/* ---------- Screen entry, nav and tab switching (from the codex/micro-animations branch) ---------- */
+/* ---------- Nav and tab switching (from the codex/micro-animations branch) ---------- */
 :root {
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Screens arrive with a quiet fade of their content. */
-.lm-screen > main {
-  animation: lmFade 220ms ease-out;
-}
-/* Loading skeletons (.lm-still, e.g. profile) show straight away, so only the real content
-   fades in, once, and the skeleton → content swaps never add up to a long fade. Content-led screens (.lm-stagger)
-   instead bring their blocks in one after another; on tabbed screens the panel is keyed by tab,
-   so the same entry replays when the tab changes. */
-.lm-screen > main.lm-stagger,
-.lm-screen > main.lm-still {
-  animation: none;
-}
-.lm-stagger > * {
-  animation: lmRise 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-.lm-stagger > :nth-child(2) {
-  animation-delay: 0.04s;
-}
-.lm-stagger > :nth-child(3) {
-  animation-delay: 0.08s;
-}
-.lm-stagger > :nth-child(4) {
-  animation-delay: 0.12s;
-}
+/* Screens appear straight away: in an app moved around by tabs, a fade on every visit reads as lag.
+   Motion is kept for things that change on the screen (tabs, counts, rows, the order tag). */
 .lm-home-grid > * {
   animation: lmFade 0.3s ease-out backwards;
 }
@@ -380,12 +358,6 @@ a:active {
 }
 .lm-home-grid > :nth-child(4) {
   animation-delay: 0.09s;
-}
-.lm-stagger > :nth-child(5) {
-  animation-delay: 0.16s;
-}
-.lm-stagger > :nth-child(n + 6) {
-  animation-delay: 0.2s;
 }
 .lm-count-change {
   display: inline-block;

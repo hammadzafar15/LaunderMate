@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { ItemIcon } from "@/components/icons";
 import { SegmentedTabs } from "@/components/segmented-tabs";
 import { Stepper } from "@/components/stepper";
@@ -28,6 +28,8 @@ export default function AddClothesPage() {
   const totals = useCartTotals();
   const [tab, setTab] = useState<string | null>(null);
   const [cat, setCat] = useState<(typeof cats)[number]["id"]>("all");
+  // The list appears straight away on entry; only rows that come in after a service or category switch cascade.
+  const [switched, setSwitched] = useState(false);
 
   const services = useMemo(() => (catalog?.services ?? []).filter((s) => picked.includes(s.id)), [catalog, picked]);
   const svc = services.find((s) => s.id === tab) ?? services[0];
@@ -51,7 +53,10 @@ export default function AddClothesPage() {
             panelId="clothes-panel"
             label="Services"
             value={svc.id}
-            onChange={setTab}
+            onChange={(id) => {
+              setSwitched(true);
+              setTab(id);
+            }}
             tabs={services.map((s) => ({ id: s.id, label: s.name, colour: s.colour, count: countFor(s.id) }))}
           />
         )}
@@ -64,7 +69,10 @@ export default function AddClothesPage() {
                 type="button"
                 className="lm-category"
                 aria-pressed={on}
-                onClick={() => setCat(c.id)}
+                onClick={() => {
+                  setSwitched(true);
+                  setCat(c.id);
+                }}
                 style={{ flexShrink: 0, height: 40, padding: 0, marginBottom: -1, border: 0, borderBottom: "2px solid transparent", background: "transparent", color: on ? C.ink : C.pebble, fontSize: 14, fontWeight: on ? 800 : 600, cursor: "pointer" }}
               >
                 {c.name}
@@ -73,7 +81,7 @@ export default function AddClothesPage() {
           })}
         </div>
       </StepHeader>
-      <main id="clothes-panel" role={services.length > 1 ? "tabpanel" : undefined} aria-labelledby={services.length > 1 ? `clothes-tab-${svc.id}` : undefined} tabIndex={0} className="lm-scroll lm-stagger" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 12px" }}>
+      <main id="clothes-panel" role={services.length > 1 ? "tabpanel" : undefined} aria-labelledby={services.length > 1 ? `clothes-tab-${svc.id}` : undefined} tabIndex={0} className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "2px 4px 10px", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: C.pebble }}>
           <span style={{ width: 10, height: 10, borderRadius: 5, background: svc.colour, boxShadow: "inset 0 0 0 1px rgba(20, 20, 20, 0.18)" }} />
           <span>{svc.name} · price per piece</span>
@@ -83,7 +91,7 @@ export default function AddClothesPage() {
             const n = qty[lineKey(svc.id, i.id)] ?? 0;
             const price = catalog.priceOf(svc.id, i.id)!;
             return (
-              <div key={i.id} className="lm-rise" style={{ animationDelay: `${Math.min(idx, 8) * 0.03}s`, animationFillMode: "backwards", display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
+              <ItemRow key={i.id} rise={switched} delay={Math.min(idx, 8) * 0.03} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
                 <span style={{ width: 54, height: 54, flexShrink: 0, borderRadius: 18, background: n > 0 ? svc.colour : C.soap, display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
                   <ItemIcon id={i.id} layer={n > 0 ? "#FFFFFF" : svc.colour} />
                 </span>
@@ -93,7 +101,7 @@ export default function AddClothesPage() {
                   <span style={{ fontSize: 14, fontWeight: 800 }}>{rs(price)}</span>
                 </span>
                 <Stepper n={n} name={i.name} onInc={() => bump(svc.id, i.id, 1)} onDec={() => bump(svc.id, i.id, -1)} />
-              </div>
+              </ItemRow>
             );
           })}
         </div>
@@ -107,5 +115,15 @@ export default function AddClothesPage() {
         )}
       </Bottom>
     </Screen>
+  );
+}
+
+/** A list row that rises in only if it was added after the screen opened; `rise` is read once, at mount. */
+function ItemRow({ rise, delay, style, children }: { rise: boolean; delay: number; style: CSSProperties; children: ReactNode }) {
+  const [animate] = useState(rise);
+  return (
+    <div className={animate ? "lm-rise" : undefined} style={animate ? { ...style, animationDelay: `${delay}s`, animationFillMode: "backwards" } : style}>
+      {children}
+    </div>
   );
 }
