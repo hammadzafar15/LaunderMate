@@ -1,0 +1,44 @@
+.mask {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  margin: 2px 0 0;
+  min-height: 42px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--graphite);
+}
+
+.line {
+  display: block;
+  grid-area: 1 / 1;
+  min-height: 42px;
+}
+
+.outgoing { animation: maskOut 320ms var(--ease-settle) both; }
+.incoming { animation: maskIn 320ms var(--ease-settle) both; }
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes maskOut {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+@keyframes maskIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outgoing { display: none; }
+  .incoming { animation: none; }
+}

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ItemIcon } from "@/components/icons";
+import { SegmentedTabs } from "@/components/segmented-tabs";
 import { Stepper } from "@/components/stepper";
 import { Bottom, C, CtaBar, CtaHint, LoadingScreen, Screen, StepHeader } from "@/components/ui";
 import { useCatalog, useHydrated } from "@/lib/data";
@@ -45,27 +46,14 @@ export default function AddClothesPage() {
     <Screen>
       <StepHeader title="Add clothes" step={2} backHref="/" backLabel="Back to services" paddingBottom={0}>
         {services.length > 1 && (
-          <div role="tablist" aria-label="Services" style={{ display: "flex", gap: 4, padding: 4, borderRadius: 999, background: C.white }}>
-            {services.map((s) => {
-              const on = s.id === svc.id;
-              const c = countFor(s.id);
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => setTab(s.id)}
-                  style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: on ? s.colour : "transparent", color: on ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease", padding: "0 6px" }}
-                >
-                  <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.name}</span>
-                  {c > 0 && (
-                    <span style={{ minWidth: 22, height: 22, padding: "0 6px", boxSizing: "border-box", borderRadius: 11, background: on ? C.ink : "#EDEBE6", color: on ? C.white : C.ink, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{c}</span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedTabs
+            id="clothes-tab"
+            panelId="clothes-panel"
+            label="Services"
+            value={svc.id}
+            onChange={setTab}
+            tabs={services.map((s) => ({ id: s.id, label: s.name, colour: s.colour, count: countFor(s.id) }))}
+          />
         )}
         <div className="lm-scroll" style={{ display: "flex", gap: 22, overflowX: "auto", overflowY: "hidden", padding: "0 6px", borderBottom: `1px solid ${C.line}` }}>
           {visibleCats.map((c) => {
@@ -74,9 +62,10 @@ export default function AddClothesPage() {
               <button
                 key={c.id}
                 type="button"
+                className="lm-category"
                 aria-pressed={on}
                 onClick={() => setCat(c.id)}
-                style={{ flexShrink: 0, height: 40, padding: 0, marginBottom: -1, border: 0, borderBottom: `2px solid ${on ? C.ink : "transparent"}`, background: "transparent", color: on ? C.ink : C.pebble, fontSize: 14, fontWeight: on ? 800 : 600, cursor: "pointer" }}
+                style={{ flexShrink: 0, height: 40, padding: 0, marginBottom: -1, border: 0, borderBottom: "2px solid transparent", background: "transparent", color: on ? C.ink : C.pebble, fontSize: 14, fontWeight: on ? 800 : 600, cursor: "pointer" }}
               >
                 {c.name}
               </button>
@@ -84,7 +73,7 @@ export default function AddClothesPage() {
           })}
         </div>
       </StepHeader>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 12px" }}>
+      <main id="clothes-panel" role={services.length > 1 ? "tabpanel" : undefined} aria-labelledby={services.length > 1 ? `clothes-tab-${svc.id}` : undefined} tabIndex={0} className="lm-scroll lm-stagger" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "2px 4px 10px", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: C.pebble }}>
           <span style={{ width: 10, height: 10, borderRadius: 5, background: svc.colour, boxShadow: "inset 0 0 0 1px rgba(20, 20, 20, 0.18)" }} />
           <span>{svc.name} · price per piece</span>
@@ -94,8 +83,8 @@ export default function AddClothesPage() {
             const n = qty[lineKey(svc.id, i.id)] ?? 0;
             const price = catalog.priceOf(svc.id, i.id)!;
             return (
-              <div key={i.id} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
-                <span style={{ width: 54, height: 54, flexShrink: 0, borderRadius: 18, background: n > 0 ? svc.colour : C.soap, display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease" }}>
+              <div key={i.id} className="lm-rise" style={{ animationDelay: `${Math.min(idx, 8) * 0.03}s`, animationFillMode: "backwards", display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
+                <span style={{ width: 54, height: 54, flexShrink: 0, borderRadius: 18, background: n > 0 ? svc.colour : C.soap, display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
                   <ItemIcon id={i.id} layer={n > 0 ? "#FFFFFF" : svc.colour} />
                 </span>
                 <span style={{ flexGrow: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>

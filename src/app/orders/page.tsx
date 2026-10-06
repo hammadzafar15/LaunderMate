@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { SegmentedTabs } from "@/components/segmented-tabs";
 import { C, DockArea, Em, PageTitle, Screen, Skeleton, StatusPill, StatusTracker, shadowInk } from "@/components/ui";
 import { useCatalog, useOrders, useSession } from "@/lib/data";
 import { dayLabel, dayMonth, orderNo, pcs, rs, shortDate, tsKey } from "@/lib/format";
@@ -16,7 +17,6 @@ type OrdersTab = "progress" | "past";
 
 export default function OrdersPage() {
   const [tab, setTab] = useState<OrdersTab>("progress");
-  const tabButtons = useRef<Record<OrdersTab, HTMLButtonElement | null>>({ progress: null, past: null });
   const session = useSession();
   const { catalog } = useCatalog();
   const orders = useOrders(session !== undefined);
@@ -28,38 +28,18 @@ export default function OrdersPage() {
   return (
     <Screen>
       <PageTitle plain="My" accent="orders" />
-      <div role="tablist" aria-label="Order status" style={{ display: "flex", gap: 4, padding: 4, margin: "8px 12px 0", borderRadius: 999, background: C.white, flexShrink: 0 }}>
-        {([
-          { id: "progress", label: "In progress", count: active.length },
-          { id: "past", label: "Past orders", count: past.length },
-        ] as const).map((t) => (
-          <button
-            key={t.id}
-            ref={(button) => { tabButtons.current[t.id] = button; }}
-            id={`orders-tab-${t.id}`}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            aria-controls="orders-panel"
-            tabIndex={tab === t.id ? 0 : -1}
-            onClick={() => setTab(t.id)}
-            onKeyDown={(event) => {
-              let next: OrdersTab;
-              if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = t.id === "progress" ? "past" : "progress";
-              else if (event.key === "Home") next = "progress";
-              else if (event.key === "End") next = "past";
-              else return;
-              event.preventDefault();
-              setTab(next);
-              tabButtons.current[next]?.focus();
-            }}
-            style={{ flexGrow: 1, flexBasis: 0, minWidth: 0, height: 48, border: 0, borderRadius: 999, background: tab === t.id ? C.sky : "transparent", color: tab === t.id ? C.ink : C.graphite, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer", transition: "background-color 0.2s ease", padding: "0 6px" }}
-          >
-            <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.label}</span>
-            {!loading && t.count > 0 && <span style={{ minWidth: 22, height: 22, padding: "0 6px", boxSizing: "border-box", borderRadius: 11, background: tab === t.id ? C.ink : "#EDEBE6", color: tab === t.id ? C.white : C.ink, fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{t.count}</span>}
-          </button>
-        ))}
-      </div>
+      <SegmentedTabs
+        id="orders-tab"
+        panelId="orders-panel"
+        label="Order status"
+        value={tab}
+        onChange={(value) => setTab(value as OrdersTab)}
+        tabs={[
+          { id: "progress", label: "In progress", count: loading ? undefined : active.length },
+          { id: "past", label: "Past orders", count: loading ? undefined : past.length },
+        ]}
+        style={{ margin: "8px 12px 0" }}
+      />
       <main key={tab} role="tabpanel" id="orders-panel" aria-labelledby={`orders-tab-${tab}`} tabIndex={0} className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
         {loading ? (
           <div role="status" aria-label="Loading orders" style={{ display: "flex", flexDirection: "column", gap: 12 }}>

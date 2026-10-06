@@ -1,13 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { HomeDescription } from "@/components/home-description";
 import { Icon, Logo, ServiceIcon } from "@/components/icons";
 import { C, DockArea, Screen, Skeleton, shadowInk } from "@/components/ui";
 import { useCatalog, useHydrated } from "@/lib/data";
 import { rs } from "@/lib/format";
 import { useStore } from "@/lib/store";
 
+// Set after Home first shows, so the cards rise in when the app opens but not on every return to Home.
+let introPlayed = false;
+
 export default function HomePage() {
+  const [intro] = useState(() => !introPlayed);
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
   const { catalog, error, refetch } = useCatalog();
   const hydrated = useHydrated();
   const picked = useStore((s) => s.services);
@@ -16,6 +25,10 @@ export default function HomePage() {
   const services = catalog?.services ?? [];
   const chosen = services.filter((s) => picked.includes(s.id));
   const canGo = hydrated && chosen.length > 0;
+  const selectedCount = hydrated ? chosen.length : 0;
+  const description = selectedCount <= 1
+    ? "Pick one or more. You'll add clothes next."
+    : "You'll add clothes for each service next.";
 
   return (
     <Screen>
@@ -32,9 +45,9 @@ export default function HomePage() {
             </em>
             &nbsp;do you need?
           </h1>
-          <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>Pick one or more. You&apos;ll add clothes next.</p>
+          <HomeDescription text={description} />
         </div>
-        <div role="group" aria-label="Services" className="lm-home-grid">
+        <div role="group" aria-label="Services" className={intro ? "lm-home-grid lm-home-intro" : "lm-home-grid"}>
           {!catalog &&
             !error &&
             [0, 1, 2, 3].map((i) => <Skeleton key={i} h={190} r={28} style={{ height: "100%" }} />)}
@@ -66,13 +79,13 @@ export default function HomePage() {
                   borderRadius: 28,
                   background: on ? s.colour : C.white,
                   cursor: "pointer",
-                  transition: "background-color 0.2s ease",
+                  transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)",
                 }}
               >
                 <span style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", width: "100%" }}>
                   <ServiceIcon id={s.id} layer={on ? "#FFFFFF" : s.colour} style={{ margin: "4px 0 0 -4px" }} />
                   {on ? (
-                    <span style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 14, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span className="lm-pop" style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 14, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <Icon name="check" size={14} stroke={3.2} color="#FFFFFF" />
                     </span>
                   ) : (
@@ -96,12 +109,13 @@ export default function HomePage() {
         {canGo ? (
           <Link
             href="/order/clothes"
+            className="lm-cta lm-rise"
             style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, height: 68, padding: "0 8px 0 18px", borderRadius: 999, background: C.ink, color: C.white, textDecoration: "none", boxShadow: shadowInk }}
           >
             <span style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
               <span aria-hidden="true" style={{ display: "flex", paddingLeft: 8 }}>
                 {chosen.map((s) => (
-                  <span key={s.id} style={{ width: 24, height: 24, marginLeft: -8, boxSizing: "border-box", borderRadius: 12, border: "2px solid #141414", background: s.colour }} />
+                  <span key={s.id} className="lm-pop" style={{ width: 24, height: 24, marginLeft: -8, boxSizing: "border-box", borderRadius: 12, border: "2px solid #141414", background: s.colour }} />
                 ))}
               </span>
               <span style={{ display: "flex", flexDirection: "column", gap: 1, minWidth: 0 }}>

@@ -31,6 +31,7 @@ export const shadowInk = "0 18px 36px -18px rgba(20, 20, 20, 0.6)";
 export function Screen({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return (
     <div
+      className="lm-screen"
       style={{
         height: "100%",
         minHeight: 0,
@@ -116,7 +117,9 @@ export function StepHeader({ title, step, backHref, backLabel, children, padding
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 4, padding: "0 2px" }} aria-hidden="true">
         {[1, 2, 3, 4].map((i) => (
-          <span key={i} style={{ height: 4, borderRadius: 2, background: i <= step ? C.ink : C.disabled }} />
+          <span key={i} style={{ height: 4, borderRadius: 2, background: C.disabled, overflow: "hidden" }}>
+            {i <= step && <span className={i === step ? "lm-fill" : undefined} style={{ display: "block", height: "100%", background: C.ink }} />}
+          </span>
         ))}
       </div>
       {children}
@@ -237,12 +240,12 @@ export function CtaBar({ small, big, action, href, onClick, loading, disabled, l
   );
   if (href && !disabled && !loading)
     return (
-      <Link href={href} style={ctaBase}>
+      <Link href={href} className="lm-cta lm-rise" style={ctaBase}>
         {inner}
       </Link>
     );
   return (
-    <button type={type} onClick={onClick} disabled={disabled || loading} aria-busy={loading} style={{ ...ctaBase, cursor: loading ? "progress" : "pointer" }}>
+    <button type={type} onClick={onClick} disabled={disabled || loading} aria-busy={loading} className="lm-cta lm-rise" style={{ ...ctaBase, cursor: loading ? "progress" : "pointer" }}>
       {inner}
     </button>
   );
@@ -400,7 +403,7 @@ export function Label({ htmlFor, children, optional, note, id }: { htmlFor?: str
 
 export function FieldError({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <span id={id} role="alert" style={{ display: "flex", alignItems: "center", gap: 6, padding: "0 4px", fontSize: 13, fontWeight: 700, color: C.danger }}>
+    <span id={id} role="alert" className="lm-shake" style={{ display: "flex", alignItems: "center", gap: 6, padding: "0 4px", fontSize: 13, fontWeight: 700, color: C.danger }}>
       <Icon name="alert" size={15} stroke={2.2} />
       {children}
     </span>
@@ -560,7 +563,7 @@ export function SectionTitle({ children, id, style }: { children: ReactNode; id?
 /** Red alert box at the top of a form. */
 export function AlertBox({ title, children, tone = "danger" }: { title: string; children?: ReactNode; tone?: "danger" | "peach" }) {
   return (
-    <div role="alert" style={{ display: "flex", gap: 12, padding: "14px 16px", borderRadius: 22, background: tone === "danger" ? C.dangerBg : C.peach }}>
+    <div role="alert" className={tone === "danger" ? "lm-shake" : "lm-rise"} style={{ display: "flex", gap: 12, padding: "14px 16px", borderRadius: 22, background: tone === "danger" ? C.dangerBg : C.peach }}>
       <span style={{ width: 36, height: 36, flexShrink: 0, borderRadius: 18, background: tone === "danger" ? C.danger : C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Icon name="alert-bang" size={18} stroke={2.8} color="#FFFFFF" />
       </span>
@@ -589,10 +592,11 @@ export function NavDock({ active }: { active: "home" | "orders" | "chat" | "prof
             key={t.href}
             href={t.href}
             aria-current="page"
+            className="lm-nav-selected"
             style={{ flexGrow: 1, height: 52, borderRadius: 999, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 14, fontWeight: 800, textDecoration: "none" }}
           >
             <NavIcon name={t.name} active />
-            {t.label}
+            <span className="lm-nav-label">{t.label}</span>
           </Link>
         ) : (
           <Link
@@ -633,7 +637,7 @@ export function StatusTracker({ status }: { status: string }) {
         return (
           <div key={s} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
             {isDone ? (
-              <span style={{ width: 30, height: 30, borderRadius: 15, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span className="lm-pop" style={{ width: 30, height: 30, borderRadius: 15, background: C.ink, display: "flex", alignItems: "center", justifyContent: "center", animationDelay: `${0.15 + i * 0.1}s`, animationFillMode: "backwards" }}>
                 <Icon name="check" size={14} stroke={3.2} color="#FFFFFF" />
               </span>
             ) : (

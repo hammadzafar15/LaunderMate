@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { C, Em, NavDock, Screen, Skeleton, shadowInk } from "@/components/ui";
+import { C, DockArea, Em, Screen, Skeleton, shadowInk } from "@/components/ui";
 import { useCatalog, useOrders, useSession } from "@/lib/data";
 import { orderNo, telLink, waLink } from "@/lib/format";
 import styles from "./contact.module.css";
@@ -38,7 +38,7 @@ function Contact() {
 
   return (
     <Screen>
-      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+      <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "16px 12px", display: "flex", flexDirection: "column", gap: 10 }}>
         <section aria-labelledby="contact-title" style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 22, padding: "22px 20px 20px", borderRadius: 34, background: C.mint }}>
           <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: -30, top: -34, width: 110, height: 110, borderRadius: 55, background: C.lemon }} />
           <span aria-hidden="true" className={styles.float} style={{ position: "absolute", right: 92, top: 22, width: 26, height: 26, borderRadius: 13, background: C.sky, animationDelay: "1.4s" }} />
@@ -103,9 +103,7 @@ function Contact() {
           Change or cancel a pickup in <span style={{ color: C.ink, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>Orders</span>
         </Link>
       </main>
-      <div style={{ padding: "0 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}>
-        <NavDock active="chat" />
-      </div>
+      <DockArea active="chat" />
     </Screen>
   );
 }
