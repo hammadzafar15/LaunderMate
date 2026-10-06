@@ -7,6 +7,10 @@ import type { AddressLabel, PickedLocation } from "./types";
 /** Key for a cart line: "<serviceId>:<itemId>" */
 export const lineKey = (serviceId: string, itemId: string) => `${serviceId}:${itemId}`;
 
+/** Keeps only the cart lines that belong to the given services. */
+const onlyServices = (qty: Record<string, number>, services: string[]) =>
+  Object.fromEntries(Object.entries(qty).filter(([k]) => services.includes(k.slice(0, k.indexOf(":")))));
+
 export interface Checkout {
   name: string;
   phone: string; // "300 1234567"
@@ -78,8 +82,12 @@ export const useStore = create<State>()(
       dismissedSave: [],
 
       toggleService: (id) =>
-        set((s) => ({ services: s.services.includes(id) ? s.services.filter((x) => x !== id) : [...s.services, id] })),
-      setServices: (ids) => set({ services: ids }),
+        set((s) => {
+          if (!s.services.includes(id)) return { services: [...s.services, id] };
+          // Unpicking a service drops the clothes added for it, so they don't come back in the cart or totals.
+          return { services: s.services.filter((x) => x !== id), qty: onlyServices(s.qty, s.services.filter((x) => x !== id)), clientRef: null };
+        }),
+      setServices: (ids) => set((s) => ({ services: ids, qty: onlyServices(s.qty, ids), clientRef: null })),
       bump: (serviceId, itemId, delta) =>
         set((s) => {
           const k = lineKey(serviceId, itemId);
