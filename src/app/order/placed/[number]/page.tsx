@@ -85,7 +85,7 @@ export default function PickupScheduledPage({ params }: { params: Promise<{ numb
         <Link href="/" style={{ height: 56, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, fontWeight: 800, textDecoration: "none", boxShadow: shadowInk }}>
           Back to home
         </Link>
-        <Link href={`/orders/${o.number}`} style={{ height: 56, boxSizing: "border-box", borderRadius: 999, border: `1.5px solid ${C.ink}`, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 800, textDecoration: "none" }}>
+        <Link href="/orders" style={{ height: 56, boxSizing: "border-box", borderRadius: 999, border: `1.5px solid ${C.ink}`, background: C.white, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 16, fontWeight: 800, textDecoration: "none" }}>
           <Icon name="receipt" size={18} />
           View order
         </Link>
