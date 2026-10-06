@@ -20,10 +20,12 @@ export interface CartLine {
 export function useCartTotals() {
   const { catalog } = useCatalog();
   const qty = useStore((s) => s.qty);
+  const picked = useStore((s) => s.services);
   return useMemo(() => {
     const lines: CartLine[] = [];
     if (catalog) {
       for (const svc of catalog.services) {
+        if (!picked.includes(svc.id)) continue; // only services still picked on Home count
         for (const item of catalog.items) {
           const key = `${svc.id}:${item.id}`;
           const n = qty[key];
@@ -43,5 +45,5 @@ export function useCartTotals() {
     const clothes = lines.reduce((a, l) => a + l.total, 0);
     const fee = catalog?.settings.delivery_fee ?? 0;
     return { lines, groups, pieces, clothes, fee, total: clothes + fee };
-  }, [catalog, qty]);
+  }, [catalog, qty, picked]);
 }
