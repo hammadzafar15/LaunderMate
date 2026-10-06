@@ -613,6 +613,9 @@ body {
 }
 
 /* Home: the four service cards share the space that is left, so the page never scrolls. */
+.lm-home-main {
+  --lm-home-top-space: 22px;
+}
 .lm-home-grid {
   flex: 1 1 auto;
   min-height: 0;
@@ -632,8 +635,7 @@ body {
 }
 @media (max-height: 700px) {
   .lm-home-main {
-    gap: 18px !important;
-    padding-top: 12px !important;
+    --lm-home-top-space: 12px;
   }
   .lm-home-title {
     font-size: 30px !important;
@@ -668,8 +670,5 @@ body {
   }
   .lm-home-card > span:last-child > span:first-child {
     font-size: 17px !important;
-  }
-  .lm-home-main {
-    gap: 14px !important;
   }
 }

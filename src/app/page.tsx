@@ -28,14 +28,14 @@ export default function HomePage() {
   const selectedCount = hydrated ? chosen.length : 0;
   const description = selectedCount <= 1
     ? "Pick one or more. You'll add clothes next."
-    : "You'll add clothes for each service next.";
+    : `${selectedCount} selected. Next, add clothes separately for each service.`;
 
   return (
     <Screen>
       <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 12px 6px", flexShrink: 0 }}>
         <Logo />
       </header>
-      <main className="lm-home-main" style={{ flexGrow: 1, minHeight: 0, overflow: "hidden", padding: "22px 12px 16px", display: "flex", flexDirection: "column", gap: 28 }}>
+      <main className="lm-home-main" style={{ flexGrow: 1, minHeight: 0, overflow: "hidden", padding: "var(--lm-home-top-space) 12px 16px", display: "flex", flexDirection: "column", gap: "calc(var(--lm-home-top-space) + 6px)" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <h1 className="lm-home-title" style={{ margin: 0, fontSize: 34, lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em", textWrap: "balance" }}>
             What&nbsp;
