@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Icon, Logo, ServiceIcon } from "@/components/icons";
 import { C, DockArea, Screen, Skeleton, shadowInk } from "@/components/ui";
 import { useCatalog, useHydrated } from "@/lib/data";
 import { rs } from "@/lib/format";
 import { useStore } from "@/lib/store";
 
+// Set after Home first shows, so the cards rise in when the app opens but not on every return to Home.
+let introPlayed = false;
+
 export default function HomePage() {
+  const [intro] = useState(() => !introPlayed);
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
   const { catalog, error, refetch } = useCatalog();
   const hydrated = useHydrated();
   const picked = useStore((s) => s.services);
@@ -34,7 +42,7 @@ export default function HomePage() {
           </h1>
           <p style={{ margin: "2px 0 0", fontSize: 15, lineHeight: 1.4, fontWeight: 500, color: C.graphite }}>Pick one or more. You&apos;ll add clothes next.</p>
         </div>
-        <div role="group" aria-label="Services" className="lm-home-grid">
+        <div role="group" aria-label="Services" className={intro ? "lm-home-grid lm-home-intro" : "lm-home-grid"}>
           {!catalog &&
             !error &&
             [0, 1, 2, 3].map((i) => <Skeleton key={i} h={190} r={28} style={{ height: "100%" }} />)}
