@@ -349,9 +349,12 @@ a:active {
 .lm-screen > main {
   animation: lmFade 220ms ease-out;
 }
-/* Content-led screens instead bring their blocks in one after another. On tabbed screens the
-   panel is keyed by tab, so the same entry replays when the tab changes. */
-.lm-screen > main.lm-stagger {
+/* Screens whose content swaps in after loading (.lm-still, e.g. profile) show it straight away,
+   so the skeleton → content swaps never add up to a long fade. Content-led screens (.lm-stagger)
+   instead bring their blocks in one after another; on tabbed screens the panel is keyed by tab,
+   so the same entry replays when the tab changes. */
+.lm-screen > main.lm-stagger,
+.lm-screen > main.lm-still {
   animation: none;
 }
 .lm-stagger > * {

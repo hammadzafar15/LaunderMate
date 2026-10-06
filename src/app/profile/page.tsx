@@ -20,7 +20,7 @@ export default function ProfilePage() {
     <Screen>
       {session === null && <PageTitle plain="Your" accent="profile" />}
       {session === undefined ? (
-        <main style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
+        <main className="lm-still" style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
           <Skeleton h={260} r={34} />
           <Skeleton h={48} r={18} />
           <Skeleton h={68} r={22} />
@@ -85,7 +85,7 @@ function ProfileMenu() {
 
 function LoggedOut() {
   return (
-    <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <main className="lm-scroll lm-still" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
       <section style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "22px 18px 18px", borderRadius: 28, background: C.white, textAlign: "center" }}>
         <div aria-hidden="true" style={{ position: "relative", width: 200, height: 150 }}>
           <span style={{ position: "absolute", left: 34, top: 4, width: 140, height: 140, borderRadius: 70, background: C.sky }} />
@@ -139,14 +139,14 @@ function LoggedIn({ userId, email }: { userId: string; email: string }) {
 
   if (profile.isLoading || addresses.isLoading)
     return (
-      <main style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
+      <main className="lm-still" style={{ flexGrow: 1, padding: 16, display: "flex", flexDirection: "column", gap: 10 }} role="status" aria-label="Loading profile">
         <Skeleton h={260} r={34} />
         <Skeleton h={84} r={26} />
       </main>
     );
 
   return (
-    <main className="lm-scroll" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+    <main className="lm-scroll lm-still" style={{ flexGrow: 1, minHeight: 0, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
       <section aria-labelledby="profile-greeting" style={{ position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap: 20, padding: "22px 20px 20px", borderRadius: 34, background: C.lilac }}>
         <span aria-hidden="true" style={{ position: "absolute", right: -36, top: -40, width: 120, height: 120, borderRadius: 60, background: C.sky, animation: "lmFloat 6s ease-in-out infinite" }} />
         <span aria-hidden="true" style={{ position: "absolute", right: 96, top: 26, width: 28, height: 28, borderRadius: 14, background: C.lemon, animation: "lmFloat 6s ease-in-out 1.4s infinite" }} />
