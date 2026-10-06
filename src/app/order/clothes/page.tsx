@@ -73,7 +73,7 @@ export default function AddClothesPage() {
           })}
         </div>
       </StepHeader>
-      <main key={`${svc.id}-${cat}`} id="clothes-panel" role={services.length > 1 ? "tabpanel" : undefined} aria-labelledby={services.length > 1 ? `clothes-tab-${svc.id}` : undefined} tabIndex={0} className="lm-scroll lm-panel-enter" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 12px" }}>
+      <main key={`${svc.id}-${cat}`} id="clothes-panel" role={services.length > 1 ? "tabpanel" : undefined} aria-labelledby={services.length > 1 ? `clothes-tab-${svc.id}` : undefined} tabIndex={0} className="lm-scroll lm-stagger" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "2px 4px 10px", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: C.pebble }}>
           <span style={{ width: 10, height: 10, borderRadius: 5, background: svc.colour, boxShadow: "inset 0 0 0 1px rgba(20, 20, 20, 0.18)" }} />
           <span>{svc.name} · price per piece</span>
@@ -83,7 +83,7 @@ export default function AddClothesPage() {
             const n = qty[lineKey(svc.id, i.id)] ?? 0;
             const price = catalog.priceOf(svc.id, i.id)!;
             return (
-              <div key={i.id} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
+              <div key={i.id} className="lm-rise" style={{ animationDelay: `${0.06 + Math.min(idx, 8) * 0.03}s`, animationFillMode: "backwards", display: "flex", alignItems: "center", gap: 14, padding: "12px 0", borderBottom: `1px solid ${idx === rows.length - 1 ? "transparent" : C.rule}` }}>
                 <span style={{ width: 54, height: 54, flexShrink: 0, borderRadius: 18, background: n > 0 ? svc.colour : C.soap, display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease, scale 0.16s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
                   <ItemIcon id={i.id} layer={n > 0 ? "#FFFFFF" : svc.colour} />
                 </span>

@@ -40,7 +40,7 @@ export default function OrdersPage() {
         ]}
         style={{ margin: "8px 12px 0" }}
       />
-      <main key={tab} role="tabpanel" id="orders-panel" aria-labelledby={`orders-tab-${tab}`} tabIndex={0} className="lm-scroll lm-panel-enter" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <main key={tab} role="tabpanel" id="orders-panel" aria-labelledby={`orders-tab-${tab}`} tabIndex={0} className="lm-scroll lm-stagger" style={{ flexGrow: 1, minHeight: 0, padding: "12px 12px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
         {loading ? (
           <div role="status" aria-label="Loading orders" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <Skeleton h={tab === "progress" ? 300 : 68} r={28} />
