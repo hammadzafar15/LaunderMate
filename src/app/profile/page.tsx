@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "@/components/icons";
 import { labelIcon, labelTile } from "@/components/pickers";
-import { C, DockArea, Em, NavDock, Overline, PageTitle, Screen, Sheet, Skeleton, shadowInk } from "@/components/ui";
+import { C, DockArea, Em, Overline, PageTitle, Screen, Sheet, Skeleton, shadowInk } from "@/components/ui";
 import { useAddresses, useProfile, useSession } from "@/lib/data";
 import { labelName, prettyPhone } from "@/lib/format";
 import { forgetCheckout, toast, useStore } from "@/lib/store";
@@ -30,9 +30,7 @@ export default function ProfilePage() {
       ) : (
         <LoggedOut />
       )}
-      {session ? (
-        <div style={{ padding: "0 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}><NavDock active="profile" /></div>
-      ) : <DockArea active="profile" />}
+      <DockArea active="profile" />
     </Screen>
   );
 }

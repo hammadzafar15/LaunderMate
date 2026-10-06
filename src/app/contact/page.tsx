@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { C, Em, NavDock, Screen, Skeleton, shadowInk } from "@/components/ui";
+import { C, DockArea, Em, Screen, Skeleton, shadowInk } from "@/components/ui";
 import { useCatalog, useOrders, useSession } from "@/lib/data";
 import { orderNo, telLink, waLink } from "@/lib/format";
 import styles from "./contact.module.css";
@@ -103,9 +103,7 @@ function Contact() {
           Change or cancel a pickup in <span style={{ color: C.ink, fontWeight: 800, textDecoration: "underline", textUnderlineOffset: 3 }}>Orders</span>
         </Link>
       </main>
-      <div style={{ padding: "0 16px max(16px, env(safe-area-inset-bottom))", flexShrink: 0 }}>
-        <NavDock active="chat" />
-      </div>
+      <DockArea active="chat" />
     </Screen>
   );
 }
